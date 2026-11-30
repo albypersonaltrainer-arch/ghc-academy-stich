@@ -114,6 +114,7 @@ export default function AcademicAulaModel() {
   const [selected, setSelected] = useState(0)
   const [expandedChapters, setExpandedChapters] = useState<string[]>([])
   const lessonStartRef = useRef<HTMLElement | null>(null)
+  const navigationRef = useRef<HTMLElement | null>(null)
   const [tab, setTab] = useState<Tab>('learn')
   const [focus, setFocus] = useState(false)
   const [completed, setCompleted] = useState<string[]>([])
@@ -253,12 +254,23 @@ export default function AcademicAulaModel() {
 
   function chooseSection(index: number) {
     if (index < 0 || index >= sections.length) return
+    const navigationTop = navigationRef.current?.scrollTop ?? 0
     setSelected(index)
     setTab('learn')
-    // Scroll the content panel, not the sidebar. Also works when reselecting
-    // the same subsection after reading far down the document.
+    const parentId = sections[index].parentId
+    setExpandedChapters(previous => previous.includes(parentId) ? previous : [...previous, parentId])
+    // The independently scrolling index must not jump when the article changes.
     window.requestAnimationFrame(() => {
       lessonStartRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' })
+      const nav = navigationRef.current
+      if (!nav) return
+      nav.scrollTop = navigationTop
+      const current = nav.querySelector<HTMLElement>('[aria-current="step"]')
+      if (!current) return
+      const viewport = nav.getBoundingClientRect()
+      const item = current.getBoundingClientRect()
+      if (item.top < viewport.top) nav.scrollTop += item.top - viewport.top
+      else if (item.bottom > viewport.bottom) nav.scrollTop += item.bottom - viewport.bottom
     })
   }
   function toggleChapter(id: string) {
@@ -315,7 +327,7 @@ export default function AcademicAulaModel() {
             <small>{totalLessons} lecciones del Word · {sections.length} apartados de lectura</small>
             <small>{completedCount} apartados marcados como leídos</small>
           </div>
-          <nav className={styles.navigation} aria-label="Capítulos y apartados">
+          <nav ref={navigationRef} className={styles.navigation} aria-label="Capítulos y apartados">
             {chapters.map((chapter, chapterIndex) => {
               const expanded = expandedChapters.includes(chapter.id)
               const previousType = chapters[chapterIndex - 1]?.type
@@ -328,7 +340,7 @@ export default function AcademicAulaModel() {
                 <div className={styles.chapterGroup} key={chapter.id}>
                   {chapter.type !== previousType && <div className={styles.navCategory}>{categoryLabel}</div>}
                   <button type="button"
-                    className={styles.chapterToggle}
+                    className={[styles.chapterToggle, activeChapter?.id === chapter.id ? styles.activeChapter : ''].filter(Boolean).join(' ')}
                     aria-expanded={expanded}
                     onClick={() => toggleChapter(chapter.id)}>
                     <span className={styles.chapterToggleLabel}>
@@ -362,11 +374,11 @@ export default function AcademicAulaModel() {
         <section className={styles.main}>
           <div className={styles.toolbar}>
             <div className={styles.tabs} role="group" aria-label="Tipo de actividad">
-              <button type="button" className={tab === 'learn' ? styles.selectedTab : ''}
+              <button type="button" className={[styles.learnTab, tab === 'learn' ? styles.selectedTab : ''].filter(Boolean).join(' ')}
                 onClick={() => setTab('learn')} aria-pressed={tab === 'learn'}>Estudiar</button>
-              <button type="button" className={tab === 'case' ? styles.selectedTab : ''}
+              <button type="button" className={[styles.caseTab, tab === 'case' ? styles.selectedTab : ''].filter(Boolean).join(' ')}
                 onClick={() => setTab('case')} aria-pressed={tab === 'case'}>Caso práctico</button>
-              <button type="button" className={tab === 'quiz' ? styles.selectedTab : ''}
+              <button type="button" className={[styles.quizTab, tab === 'quiz' ? styles.selectedTab : ''].filter(Boolean).join(' ')}
                 onClick={() => setTab('quiz')} aria-pressed={tab === 'quiz'}>Comprobar conocimientos</button>
             </div>
             <button type="button" className={styles.focusButton}
@@ -419,7 +431,7 @@ export default function AcademicAulaModel() {
           )}
 
           {tab === 'case' && (
-            <article className={styles.lesson}>
+            <article className={[styles.lesson, styles.caseLesson].join(' ')}>
               <div className={styles.lessonHeader}>
                 <div className={styles.chapterMark}>APLICACIÓN PROFESIONAL · CASO DE EJEMPLO</div>
                 <h2>Tomar decisiones antes de prescribir</h2>
@@ -452,7 +464,7 @@ export default function AcademicAulaModel() {
           )}
 
           {tab === 'quiz' && (
-            <article className={styles.lesson}>
+            <article className={[styles.lesson, styles.quizLesson].join(' ')}>
               <div className={styles.lessonHeader}>
                 <div className={styles.chapterMark}>PRUEBA DEMOSTRATIVA · NO ES EL EXAMEN OFICIAL</div>
                 <h2>Comprueba lo que has comprendido</h2>
