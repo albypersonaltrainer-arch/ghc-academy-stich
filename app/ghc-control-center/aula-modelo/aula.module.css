@@ -161,3 +161,35 @@
 @media(max-width:1120px){.layout{grid-template-columns:240px minmax(0,1fr);gap:16px}.focusMode{grid-template-columns:minmax(0,1000px)}}
 @media(max-width:830px){.layout{display:flex;min-height:0}.sidebar{position:static;width:100%;max-height:54vh;max-height:54dvh}.navigation{display:block}.sideNote{display:none}.heroMetric{border-color:#cbd5e1}.lesson{padding:24px}}
 @media(max-width:510px){.sidebar{max-height:50vh;max-height:50dvh}.lesson{padding:18px}.prose,.listLine{font-size:15px}.table{font-size:13px}}
+
+
+/* Licensed scientific media and interactive formative labs */
+.scienceLab{margin:0 0 32px;border:1px solid #94b5cf;border-radius:15px;overflow:hidden;background:#f8fafc;box-shadow:0 5px 18px #17243a0d}
+.scienceLabHeader{background:#193c60;color:#fff;padding:22px 24px;border-bottom:4px solid #0891b2}
+.scienceLabHeader small{color:#a5e8ff;font-size:11px;font-weight:800;letter-spacing:.13em}
+.scienceLabHeader h3{margin:8px 0;font-size:clamp(21px,2.4vw,29px);line-height:1.2;color:#fff}
+.scienceLabHeader p{margin:0;color:#e0f2fe;font-size:14px;line-height:1.65}
+.scientificFigure{margin:18px;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px}
+.scientificFigure>a{display:block;text-align:center}
+.scientificFigure img{display:block;width:auto;max-width:100%;max-height:680px;height:auto;margin:auto;object-fit:contain;cursor:zoom-in}
+.scientificFigure figcaption{font-size:12px;color:#475569;line-height:1.6;border-top:1px solid #e2e8f0;margin-top:12px;padding-top:10px}
+.scientificFigure a{color:#1d4ed8;text-underline-offset:2px}.scientificFigure p{color:#92400e;padding:12px}
+.scienceSteps{padding:0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.scienceSteps button,.scienceQuiz [role=group] button{border:1px solid #94a3b8;background:#fff;color:#193c60;padding:12px 14px;border-radius:8px;text-align:left;font-size:14px;font-weight:700;line-height:1.4}
+.scienceSteps button[aria-pressed=true]{background:#155e75;color:white;border-color:#155e75}
+.scienceDetail{padding:18px;margin:12px 18px 18px;border-left:4px solid #0891b2;border-radius:6px;background:#e0f2fe;color:#164e63;font-size:15px;line-height:1.7}
+.scienceDetail p{margin:6px 0 0}.scienceDetail label{display:block;margin:0 0 15px}
+.scienceDetail input[type=range]{display:block;width:100%;accent-color:#1d4ed8;margin:8px 0}
+.scienceMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.scienceMetrics>div{background:white;border:1px solid #94b5cf;border-radius:8px;padding:14px;color:#334155}
+.scienceMetrics strong{display:block;font-size:clamp(18px,2.3vw,26px);color:#1d4ed8;font-variant-numeric:tabular-nums}
+.scienceQuiz{background:#f3e8ff;border-top:1px solid #c4b5fd;padding:20px;color:#3b0764}
+.scienceQuiz small{font-size:11px;letter-spacing:.1em;font-weight:800;color:#5b21b6}
+.scienceQuiz h4{font-size:17px;margin:10px 0 13px;color:#312e81}
+.scienceQuiz [role=group]{display:grid;gap:8px;margin-bottom:12px}
+.scienceQuiz [role=group] button{color:#312e81;border-color:#c4b5fd;font-weight:600}
+.scienceQuiz [role=group] button[aria-pressed=true]{background:#ddd6fe;border:2px solid #6d28d9;padding:11px 13px}
+.scienceQuiz .primaryButton{background:#6d28d9}.scienceQuiz p{font-size:14px;line-height:1.6;margin:12px 0 0}
+.sourceFigure{border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin:20px 0;color:#334155;background:#f8fafc}
+.sourceFigure summary{cursor:pointer;font-weight:700;font-size:14px}
+@media(max-width:510px){.scienceLabHeader{padding:16px}.scientificFigure{margin:10px;padding:8px}.scienceSteps{padding:0 10px}.scienceDetail{margin:10px;padding:12px}.scienceQuiz{padding:14px}.scienceMetrics{grid-template-columns:1fr}}
