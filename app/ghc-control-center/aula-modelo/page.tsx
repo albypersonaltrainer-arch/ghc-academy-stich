@@ -106,6 +106,262 @@ function StudyBlock({ block, index, batchId }: { block: AulaBlock, index: number
   return <p className={styles.prose}>{block.text}</p>
 }
 
+
+type VisualAsset = {file:string;src:string;alt:string;credit:string;licence:string;licenceUrl:string}
+type Exploration = {title:string;assets:string[];steps:string[][];question:string;options:string[];correct:number;feedback:string}
+const scienceMedia: Record<string,VisualAsset> = {
+  "heart": {
+    "file": "Blausen_0462_HeartAnatomy-es.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/02/Blausen_0462_HeartAnatomy-es.png",
+    "alt": "Corte del corazón: cámaras, válvulas y grandes arterias",
+    "credit": "BruceBlaus / Blausen Medical 2014; traducción AAbelardoo",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "circulation": {
+    "file": "2101_Blood_Flow_Through_the_Heart_esp.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/11/2101_Blood_Flow_Through_the_Heart_esp.jpg",
+    "alt": "Circuitos pulmonar y sistémico con corazón, pulmones, vasos y tejidos",
+    "credit": "OpenStax College (2013); versión española Posible2006",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "lungs": {
+    "file": "Blausen_0770_RespiratorySystem_02-es.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Blausen_0770_RespiratorySystem_02-es.png",
+    "alt": "Aparato respiratorio: vías aéreas, bronquios, pulmones y diafragma",
+    "credit": "BruceBlaus / Blausen Medical 2014; traducción Ortisa",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "pleura": {
+    "file": "2313_The_Lung_Pleurea.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2313_The_Lung_Pleurea.jpg",
+    "alt": "Corte torácico y detalle de pleura visceral, parietal y cavidad pleural",
+    "credit": "OpenStax College / Cenveo, Anatomy & Physiology (2013)",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "breathing": {
+    "file": "2316_Inspiration_and_Expiration.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/8c/2316_Inspiration_and_Expiration.jpg",
+    "alt": "Inspiración y espiración: diafragma y caja torácica",
+    "credit": "OpenStax College, Anatomy & Physiology (2013)",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "alveoli": {
+    "file": "Alveoli.svg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Alveoli.svg/1280px-Alveoli.svg.png",
+    "alt": "Alvéolo y capilar: intercambio de O₂ y CO₂",
+    "credit": "helix84, Wikimedia Commons",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5/"
+  }
+}
+const scienceLabs: Record<string,Exploration> = {
+  "heart": {
+    "title": "Sigue la sangre a través del corazón",
+    "assets": [
+      "heart",
+      "circulation"
+    ],
+    "steps": [
+      [
+        "Corazón derecho",
+        "Localiza la aurícula y el ventrículo derechos; la sangre venosa atraviesa la válvula tricúspide."
+      ],
+      [
+        "Pulmones",
+        "Desde el ventrículo derecho, la sangre llega a los capilares pulmonares y se intercambian gases."
+      ],
+      [
+        "Corazón izquierdo",
+        "Las venas pulmonares conducen sangre oxigenada a la aurícula izquierda. Después atraviesa la válvula mitral."
+      ],
+      [
+        "Tejidos",
+        "El ventrículo izquierdo impulsa sangre hacia la aorta. Los tejidos extraen oxígeno."
+      ]
+    ],
+    "question": "¿Qué vaso lleva sangre con menor contenido de oxígeno del corazón a los pulmones?",
+    "options": [
+      "Aorta",
+      "Arteria pulmonar",
+      "Vena pulmonar"
+    ],
+    "correct": 1,
+    "feedback": "La arteria pulmonar sale del ventrículo derecho. Arterias y venas se definen por el sentido del flujo."
+  },
+  "airways": {
+    "title": "Explora el aparato respiratorio",
+    "assets": [
+      "lungs"
+    ],
+    "steps": [
+      [
+        "Vías superiores",
+        "Localiza nariz, faringe y laringe, que conducen el aire hacia la tráquea."
+      ],
+      [
+        "Árbol bronquial",
+        "Sigue la tráquea hasta los bronquios y sus ramificaciones en bronquiolos."
+      ],
+      [
+        "Zona respiratoria",
+        "Identifica los alvéolos, donde se produce el intercambio de gases."
+      ]
+    ],
+    "question": "¿Dónde tiene lugar principalmente el intercambio gaseoso?",
+    "options": [
+      "Tráquea",
+      "Laringe",
+      "Alvéolos"
+    ],
+    "correct": 2,
+    "feedback": "Los alvéolos y capilares adyacentes forman la superficie de intercambio."
+  },
+  "pleura": {
+    "title": "Pulmones, pleuras y caja torácica",
+    "assets": [
+      "pleura"
+    ],
+    "steps": [
+      [
+        "Pleura visceral",
+        "En la ampliación derecha, identifica la membrana adherida al pulmón (visceral pleura)."
+      ],
+      [
+        "Pleura parietal",
+        "Identifica la membrana que reviste la pared torácica (parietal pleura)."
+      ],
+      [
+        "Cavidad pleural",
+        "Entre ambas hojas hay un espacio potencial con una fina película de líquido que facilita el deslizamiento."
+      ],
+      [
+        "Mecánica torácica",
+        "Al aumentar el volumen torácico, se favorece la expansión pulmonar y disminuye la presión alveolar respecto al ambiente."
+      ]
+    ],
+    "question": "¿Qué hoja recubre directamente el pulmón?",
+    "options": [
+      "Pleura parietal",
+      "Pleura visceral",
+      "Músculo intercostal"
+    ],
+    "correct": 1,
+    "feedback": "La visceral recubre el pulmón; la parietal reviste la pared torácica."
+  },
+  "breathing": {
+    "title": "Compara inspiración y espiración",
+    "assets": [
+      "breathing"
+    ],
+    "steps": [
+      [
+        "Inspiración",
+        "Observa la izquierda. El diafragma se contrae y desciende; aumenta el volumen torácico y entra aire."
+      ],
+      [
+        "Espiración tranquila",
+        "Observa la derecha. El diafragma se relaja; el retroceso elástico favorece la salida del aire."
+      ],
+      [
+        "Ejercicio",
+        "Al aumentar la demanda, participan más músculos respiratorios. La espiración puede hacerse activa."
+      ]
+    ],
+    "question": "¿Por qué entra aire al inspirar?",
+    "options": [
+      "El diafragma empuja aire directamente",
+      "La presión alveolar cae respecto a la atmosférica",
+      "Los pulmones se contraen activamente"
+    ],
+    "correct": 1,
+    "feedback": "El flujo depende del gradiente de presión producido por los cambios de volumen torácico."
+  },
+  "exchange": {
+    "title": "Del aire a la sangre",
+    "assets": [
+      "alveoli"
+    ],
+    "steps": [
+      [
+        "Ventilación",
+        "Movimiento de aire hacia y desde los pulmones."
+      ],
+      [
+        "Difusión",
+        "El O₂ pasa del alvéolo a la sangre y el CO₂ en sentido contrario, según gradientes de presión parcial."
+      ],
+      [
+        "Perfusión",
+        "Flujo de sangre por los capilares pulmonares. No equivale al paso de oxígeno por la membrana."
+      ]
+    ],
+    "question": "¿Qué concepto describe el flujo sanguíneo por los capilares?",
+    "options": [
+      "Ventilación",
+      "Difusión",
+      "Perfusión"
+    ],
+    "correct": 2,
+    "feedback": "La perfusión aporta sangre; la ventilación aporta aire; la difusión permite el intercambio."
+  }
+}
+
+function resolveExploration(module: unknown,title:string,parent:string,unit:number) {
+  if (Number(module)!==4) return null
+  if (title.startsWith('2.1.') || (parent.startsWith('2. ') && unit===0)) return scienceLabs.heart
+  if (title.startsWith('8.1.')) return scienceLabs.pleura
+  if (title.startsWith('8.2.')) return scienceLabs.breathing
+  if (parent.startsWith('8. ') && unit===0) return scienceLabs.airways
+  if (parent.startsWith('9. ') && (unit===0 || title.startsWith('9.1.'))) return scienceLabs.exchange
+  return null
+}
+
+function ScientificFigure({asset}:{asset:VisualAsset}) {
+  const [failed,setFailed]=useState(false)
+  const source='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(asset.file)
+  return <figure className={styles.scientificFigure}>
+    {failed ? <p role="status">No se pudo cargar el recurso externo. <a href={source} target="_blank" rel="noreferrer">Consultar figura original</a>.</p> :
+      <a href={asset.src} target="_blank" rel="noreferrer" aria-label="Ampliar ilustración"><img src={asset.src} alt={asset.alt} referrerPolicy="no-referrer" onError={()=>setFailed(true)}/></a>}
+    <figcaption>{asset.alt}. <a href={source} target="_blank" rel="noreferrer">{asset.credit}</a> · <a href={asset.licenceUrl} target="_blank" rel="noreferrer">{asset.licence}</a> · Sin modificaciones. <a href={asset.src} target="_blank" rel="noreferrer">Ampliar</a>.</figcaption>
+  </figure>
+}
+
+function ScientificExploration({data}:{data:Exploration}) {
+  const [step,setStep]=useState(0)
+  const [answer,setAnswer]=useState<number|null>(null)
+  const [checked,setChecked]=useState(false)
+  return <section className={styles.scienceLab} aria-label={data.title}>
+    <div className={styles.scienceLabHeader}><small>LABORATORIO VISUAL · EXPLORACIÓN GUIADA</small><h3>{data.title}</h3><p>Observa la anatomía, selecciona cada fase y comprueba tu comprensión.</p></div>
+    {data.assets.map(id=><ScientificFigure key={id} asset={scienceMedia[id]}/>)}
+    <div className={styles.scienceSteps} role="group" aria-label="Explorar estructuras y fases">{data.steps.map((item,i)=><button type="button" key={item[0]} aria-pressed={i===step} onClick={()=>setStep(i)}>{item[0]}</button>)}</div>
+    <div className={styles.scienceDetail} aria-live="polite"><strong>{data.steps[step][0]}</strong><p>{data.steps[step][1]}</p></div>
+    <div className={styles.scienceQuiz}><small>COMPROBACIÓN FORMATIVA · SIN NOTA OFICIAL</small><h4>{data.question}</h4>
+      <div role="group" aria-label="Elige una respuesta">{data.options.map((option,i)=><button type="button" key={option} aria-pressed={answer===i} onClick={()=>{setAnswer(i);setChecked(false)}}>{option}</button>)}</div>
+      <button type="button" className={styles.primaryButton} disabled={answer===null} onClick={()=>setChecked(true)}>Comprobar respuesta</button>
+      {checked&&<p role="status"><strong>{answer===data.correct?'Correcto.':'Revisa el concepto.'}</strong> {data.feedback}</p>}
+    </div>
+  </section>
+}
+
+function VentilationLab() {
+  const [volume,setVolume]=useState(500)
+  const [rate,setRate]=useState(12)
+  return <section className={styles.scienceLab} aria-label="Simulación didáctica de ventilación">
+    <div className={styles.scienceLabHeader}><small>LABORATORIO DE FISIOLOGÍA</small><h3>¿Respirar más rápido equivale a ventilar mejor?</h3><p>Modifica el volumen corriente y la frecuencia. Modelo simplificado, con espacio muerto supuesto de 150 ml; no es una medición clínica.</p></div>
+    <div className={styles.scienceDetail}>
+      <label>Volumen corriente: <strong>{volume} ml</strong><input type="range" min="200" max="1000" step="50" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></label>
+      <label>Frecuencia respiratoria: <strong>{rate} resp/min</strong><input type="range" min="6" max="35" value={rate} onChange={e=>setRate(Number(e.target.value))}/></label>
+      <div className={styles.scienceMetrics}><div>Ventilación minuto<strong>{(volume*rate/1000).toFixed(2)} L/min</strong></div><div>Ventilación alveolar estimada<strong>{((volume-150)*rate/1000).toFixed(2)} L/min</strong></div></div>
+      <p>Compara 500 ml × 12 con 250 ml × 24. La ventilación minuto coincide, pero la alveolar es distinta.</p>
+    </div>
+  </section>
+}
+
 export default function AcademicAulaModel() {
   const router = useRouter()
   const [screen, setScreen] = useState<Screen>('loading')
@@ -405,7 +661,9 @@ export default function AcademicAulaModel() {
                 <p>Contenido procedente del Word original. Cada lección agrupa sus apartados; la división definitiva está pendiente de aprobación académica.</p>
               </div>
               <div className={styles.reading}>
-                {section.blocks.map((block, index) => <StudyBlock key={index} block={block} index={index} batchId={model.id} />)}
+                {resolveExploration(model.module,section.title,section.parentTitle,section.unitIndex) && <ScientificExploration key={section.id} data={resolveExploration(model.module,section.title,section.parentTitle,section.unitIndex)!}/>}
+                {Number(model.module)===4 && section.title.startsWith('8.3.') && <VentilationLab key={section.id}/>}
+                {section.blocks.map((block, index) => Number(model.module)===4 && section.title.startsWith('2.1.') && block.kind==='image' ? <details key={index} className={styles.sourceFigure}><summary>Ver esquema original del Word</summary><StudyBlock block={block} index={index} batchId={model.id}/></details> : <StudyBlock key={index} block={block} index={index} batchId={model.id} />)}
               </div>
               {model.video_placeholder && selected === 0 && (
                 <div className={styles.videoPanel}>
