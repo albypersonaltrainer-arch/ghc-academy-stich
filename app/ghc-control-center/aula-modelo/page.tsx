@@ -1416,6 +1416,1164 @@ const levelOneLabs: Record<string,Exploration> = {
   }
 }
 
+
+Object.assign(scienceMedia, {
+  "elbow": {
+    "file": "En-elbow_joint.svg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/18/En-elbow_joint.svg",
+    "alt": "Lámina anatómica de la articulación del codo",
+    "credit": "Henry Vandyke Carter, Gray's Anatomy (1918)",
+    "licence": "Dominio público",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "gluteal": {
+    "file": "1132_Gluteal_Region_Muscles_that_Move_the_Femur.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/5b/1132_Gluteal_Region_Muscles_that_Move_the_Femur.jpg",
+    "alt": "Musculatura glútea y músculos que mueven el fémur",
+    "credit": "OpenStax (archivo de 2016)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "lowerLeg": {
+    "file": "1123_Muscles_of_the_Leg_that_Move_the_Foot_and_Toes.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/47/1123_Muscles_of_the_Leg_that_Move_the_Foot_and_Toes.jpg",
+    "alt": "Compartimentos musculares de la pierna",
+    "credit": "OpenStax (archivo de 2016)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "mito": {
+    "file": "Blausen_0644_Mitochondria-es.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/44/Blausen_0644_Mitochondria-es.png",
+    "alt": "Mitocondria y sus estructuras, con rótulos en español",
+    "credit": "BruceBlaus; traducción Katherine Valencia",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "conduction": {
+    "file": "Blausen_0338_ElectricalConductionSystem.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Blausen_0338_ElectricalConductionSystem.png",
+    "alt": "Sistema de conducción eléctrica del corazón",
+    "credit": "Blausen Medical Communications, Inc.",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "lunge": {
+    "file": "Lunge_example.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/58/Lunge_example.jpg",
+    "alt": "Ejemplo de zancada",
+    "credit": "BromL",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "row": {
+    "file": "Woman_in_a_gym_doing_bodyweight_rows.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/09/Woman_in_a_gym_doing_bodyweight_rows.jpg",
+    "alt": "Tracción horizontal con el peso corporal",
+    "credit": "Shixart1985",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "deadlift": {
+    "file": "Deadlift.JPG",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Deadlift.JPG",
+    "alt": "Ejemplo de levantamiento desde el suelo en competición de fuerza",
+    "credit": "Artur Andrzej",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "pushup": {
+    "file": "Push-up_session.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Push-up_session.jpg",
+    "alt": "Sesión de flexiones de brazos",
+    "credit": "Adewuyi Israel",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+})
+Object.assign(levelOneLabs, {
+  "1:2": {
+    "title": "Distingue servicio, objetivo y método",
+    "assets": [],
+    "steps": [
+      [
+        "Objetivo",
+        "Mejorar fuerza y capacidad de una persona exige identificar sus necesidades."
+      ],
+      [
+        "Método",
+        "La elección de tareas y dosis depende de la evaluación, no de una rutina predeterminada."
+      ]
+    ],
+    "question": "¿Qué diferencia un programa individualizado de una sesión individual?",
+    "options": [
+      "El proceso de decisión adaptado a la persona",
+      "La duración de la sesión",
+      "Que se utilice material exclusivo"
+    ],
+    "correct": 0,
+    "feedback": "Una sesión individual puede seguir siendo genérica. Personalizar es adaptar decisiones."
+  },
+  "1:10": {
+    "title": "Seguridad antes de continuar",
+    "assets": [],
+    "steps": [
+      [
+        "Observación",
+        "Un síntoma nuevo no debe atribuirse automáticamente a la técnica."
+      ],
+      [
+        "Respuesta",
+        "Interrumpe la tarea cuando corresponda y aplica el protocolo profesional de seguridad."
+      ]
+    ],
+    "question": "Ante un mareo nuevo y marcado durante el esfuerzo, ¿qué priorizas?",
+    "options": [
+      "Cambiar de máquina y seguir",
+      "Detener y valorar la necesidad de ayuda conforme al protocolo",
+      "Medir la fuerza máxima"
+    ],
+    "correct": 1,
+    "feedback": "El entrenamiento no debe continuar como si no existiera una señal nueva."
+  },
+  "1:11": {
+    "title": "Documentar sin invadir privacidad",
+    "assets": [],
+    "steps": [
+      [
+        "Registro útil",
+        "Registra las decisiones relevantes y condiciones de ejecución."
+      ],
+      [
+        "Acceso",
+        "Protege el registro y evita recoger información innecesaria."
+      ]
+    ],
+    "question": "¿Qué registro es preferible?",
+    "options": [
+      "Una valoración clínica inventada",
+      "Todas las conversaciones personales",
+      "Información pertinente y verificable"
+    ],
+    "correct": 2,
+    "feedback": "El registro debe ser útil, proporcionado y fiel a lo observado."
+  },
+  "1:13": {
+    "title": "Coordina con otros profesionales",
+    "assets": [],
+    "steps": [
+      [
+        "Información",
+        "Describe observaciones sin convertirlas en un diagnóstico."
+      ],
+      [
+        "Coordinación",
+        "Comparte únicamente la información necesaria por el canal adecuado y con base legítima."
+      ]
+    ],
+    "question": "¿Qué mensaje es más útil para una derivación?",
+    "options": [
+      "Descripción concreta de los síntomas y la tarea",
+      "Afirmar una lesión no confirmada",
+      "Una explicación de la personalidad del cliente"
+    ],
+    "correct": 0,
+    "feedback": "La comunicación factual facilita la coordinación sin invadir competencias."
+  },
+  "2:6": {
+    "title": "Movimiento y relación entre superficies",
+    "assets": [
+      "joint"
+    ],
+    "steps": [
+      [
+        "Osteocinemática",
+        "Describe el movimiento observable de los huesos."
+      ],
+      [
+        "Artrocinemática",
+        "Considera cómo se relacionan las superficies durante ese movimiento."
+      ]
+    ],
+    "question": "¿Qué concepto describe un deslizamiento entre superficies articulares?",
+    "options": [
+      "Osteocinemática",
+      "Artrocinemática",
+      "Frecuencia de descarga"
+    ],
+    "correct": 1,
+    "feedback": "Ambos niveles de descripción son complementarios."
+  },
+  "2:7": {
+    "title": "Rango de movimiento frente a control",
+    "assets": [],
+    "steps": [
+      [
+        "Rango",
+        "Compara una amplitud alcanzada con asistencia y la que se controla activamente."
+      ],
+      [
+        "Tarea",
+        "Evalúa qué amplitud es útil y tolerable para un objetivo concreto."
+      ]
+    ],
+    "question": "¿Un rango pasivo amplio garantiza control activo?",
+    "options": [
+      "Sí",
+      "Solo al calentar",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "La movilidad útil exige considerar capacidad, control y tolerancia."
+  },
+  "2:8": {
+    "title": "Interpreta dolor e imagen con prudencia",
+    "assets": [],
+    "steps": [
+      [
+        "Imagen",
+        "Una alteración estructural puede aparecer sin síntomas."
+      ],
+      [
+        "Observación",
+        "La respuesta a la tarea aporta información, pero no identifica por sí sola el origen clínico."
+      ]
+    ],
+    "question": "¿Una imagen estructural aislada permite al entrenador atribuir la causa del dolor?",
+    "options": [
+      "No",
+      "Sí si es una resonancia",
+      "Sí si coincide con la edad"
+    ],
+    "correct": 0,
+    "feedback": "La relación entre estructura y síntomas requiere valoración clínica."
+  },
+  "2:11.1": {
+    "title": "Anatomía del codo",
+    "assets": [
+      "elbow"
+    ],
+    "steps": [
+      [
+        "Huesos",
+        "Localiza húmero, cúbito y radio."
+      ],
+      [
+        "Movimiento",
+        "Distingue flexión-extensión y la rotación del antebrazo en el complejo articular."
+      ]
+    ],
+    "question": "¿Qué hueso gira respecto al cúbito durante pronación y supinación?",
+    "options": [
+      "Húmero",
+      "Radio",
+      "Escápula"
+    ],
+    "correct": 1,
+    "feedback": "La relación radiocubital permite la rotación del antebrazo."
+  },
+  "2:15": {
+    "title": "Comparar variantes sin imponer una",
+    "assets": [
+      "squat"
+    ],
+    "steps": [
+      [
+        "Objetivo",
+        "Define qué capacidad buscas entrenar."
+      ],
+      [
+        "Ajuste",
+        "Modifica apoyo, rango, carga o implemento según tolerancia."
+      ]
+    ],
+    "question": "¿Qué criterio decide entre dos variantes?",
+    "options": [
+      "La que imita mejor una fotografía",
+      "La más compleja",
+      "Su adecuación al objetivo y la persona"
+    ],
+    "correct": 2,
+    "feedback": "Una variante debe responder al contexto de la tarea."
+  },
+  "3:2.1": {
+    "title": "Tejidos que organizan el músculo",
+    "assets": [
+      "muscle"
+    ],
+    "steps": [
+      [
+        "Escalas",
+        "Identifica el músculo completo, fascículo y fibra."
+      ],
+      [
+        "Continuidad",
+        "Los envoltorios conjuntivos participan en la organización y transmisión de fuerza."
+      ]
+    ],
+    "question": "¿Un fascículo contiene varias fibras?",
+    "options": [
+      "Sí",
+      "No, contiene huesos",
+      "Solo si está en contracción"
+    ],
+    "correct": 0,
+    "feedback": "Fascículo y fibra corresponden a escalas distintas."
+  },
+  "3:4": {
+    "title": "Reclutamiento y frecuencia",
+    "assets": [
+      "neuron"
+    ],
+    "steps": [
+      [
+        "Unidad motora",
+        "Relaciona una motoneurona con las fibras musculares que inerva."
+      ],
+      [
+        "Control",
+        "La fuerza puede modularse mediante reclutamiento y frecuencia de descarga."
+      ]
+    ],
+    "question": "¿Qué puede aumentar la producción de fuerza neural?",
+    "options": [
+      "Acortar únicamente los tendones",
+      "Reclutar unidades y modificar su descarga",
+      "Disminuir todo reclutamiento"
+    ],
+    "correct": 1,
+    "feedback": "El control neural regula la producción de fuerza."
+  },
+  "3:7.1": {
+    "title": "Acciones musculares en una tarea real",
+    "assets": [
+      "squat"
+    ],
+    "steps": [
+      [
+        "Descenso",
+        "La musculatura puede producir fuerza mientras se alarga bajo carga."
+      ],
+      [
+        "Ascenso",
+        "La acción concéntrica contribuye a vencer la resistencia; también existe producción de fuerza sin cambio apreciable de longitud."
+      ]
+    ],
+    "question": "¿Qué describe una acción excéntrica?",
+    "options": [
+      "Ausencia de tensión",
+      "Acortamiento bajo carga",
+      "Alargamiento mientras se produce fuerza"
+    ],
+    "correct": 2,
+    "feedback": "La acción excéntrica implica producción de fuerza durante el alargamiento."
+  },
+  "3:10.1": {
+    "title": "Recto abdominal",
+    "assets": [
+      "abdomen"
+    ],
+    "steps": [
+      [
+        "Localización",
+        "Identifica el músculo situado en la parte anterior del tronco."
+      ],
+      [
+        "Función",
+        "Relaciona su línea de acción con flexión y control de la relación entre tórax y pelvis."
+      ]
+    ],
+    "question": "¿El recto abdominal está en la región anterior?",
+    "options": [
+      "Sí",
+      "No, en la región posterior de la pierna",
+      "Solo en contracción"
+    ],
+    "correct": 0,
+    "feedback": "La posición anatómica permite relacionar estructura y función."
+  },
+  "3:10.2": {
+    "title": "Oblicuos abdominales",
+    "assets": [
+      "abdomen"
+    ],
+    "steps": [
+      [
+        "Capas",
+        "Distingue oblicuo externo e interno por su disposición."
+      ],
+      [
+        "Coordinación",
+        "Contribuyen a rotación y flexión lateral, además de tareas de control."
+      ]
+    ],
+    "question": "¿Qué diferencia útil observas entre las capas?",
+    "options": [
+      "Que se encuentran en distintos huesos de la pierna",
+      "La orientación de sus fibras",
+      "Que una capa carece de función"
+    ],
+    "correct": 1,
+    "feedback": "La orientación y las conexiones ayudan a comprender sus acciones."
+  },
+  "3:10.3": {
+    "title": "Transverso abdominal",
+    "assets": [
+      "abdomen"
+    ],
+    "steps": [
+      [
+        "Localización",
+        "Identifica una capa profunda de la pared abdominal."
+      ],
+      [
+        "Función",
+        "Participa con otros músculos en la gestión de la presión y el control del tronco."
+      ]
+    ],
+    "question": "¿El control del tronco depende exclusivamente del transverso?",
+    "options": [
+      "Sí",
+      "Solo durante una plancha",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "La función se organiza mediante la coordinación de varios músculos."
+  },
+  "3:10.4": {
+    "title": "Diafragma: respiración y tronco",
+    "assets": [
+      "breathing"
+    ],
+    "steps": [
+      [
+        "Inspiración",
+        "Observa el desplazamiento del diafragma al aumentar el volumen torácico."
+      ],
+      [
+        "Integración",
+        "La actividad respiratoria y el control del tronco se coordinan según demanda."
+      ]
+    ],
+    "question": "¿El diafragma interviene en la respiración tranquila?",
+    "options": [
+      "Sí",
+      "Solo en esfuerzo máximo",
+      "No"
+    ],
+    "correct": 0,
+    "feedback": "Es el principal músculo inspiratorio en reposo."
+  },
+  "3:12.1": {
+    "title": "Glúteo mayor",
+    "assets": [
+      "gluteal"
+    ],
+    "steps": [
+      [
+        "Anatomía",
+        "Identifica la capa superficial de la región glútea."
+      ],
+      [
+        "Función",
+        "Contribuye a extensión de cadera y otras acciones según la posición."
+      ]
+    ],
+    "question": "¿Qué tarea exige extensión de cadera?",
+    "options": [
+      "Flexionar solamente el codo",
+      "Elevarse desde una posición de cadera flexionada",
+      "Girar la cabeza"
+    ],
+    "correct": 1,
+    "feedback": "La extensión de cadera forma parte de muchas tareas de ascenso."
+  },
+  "3:12.2": {
+    "title": "Glúteos medio y menor",
+    "assets": [
+      "gluteal"
+    ],
+    "steps": [
+      [
+        "Capas",
+        "Compara su posición respecto al glúteo mayor."
+      ],
+      [
+        "Apoyo unilateral",
+        "Relaciona su función con el control de pelvis y cadera durante tareas de apoyo."
+      ]
+    ],
+    "question": "¿La estabilidad en apoyo unilateral depende de un solo músculo?",
+    "options": [
+      "Sí",
+      "Solo del glúteo medio",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "Intervienen varias estructuras y la coordinación del movimiento."
+  },
+  "3:12.7": {
+    "title": "Compartimentos musculares de la pierna",
+    "assets": [
+      "lowerLeg"
+    ],
+    "steps": [
+      [
+        "Anterior",
+        "Relaciona el compartimento anterior con dorsiflexión."
+      ],
+      [
+        "Posterior",
+        "Identifica gastrocnemio y sóleo como contribuyentes a la flexión plantar."
+      ]
+    ],
+    "question": "¿Qué acción realizan principalmente gastrocnemio y sóleo en el tobillo?",
+    "options": [
+      "Flexión plantar",
+      "Dorsiflexión",
+      "Extensión de codo"
+    ],
+    "correct": 0,
+    "feedback": "Ambos forman el tríceps sural y contribuyen a la flexión plantar."
+  },
+  "3:13.2": {
+    "title": "Bisagra: relaciona cadera y tarea",
+    "assets": [
+      "deadlift"
+    ],
+    "steps": [
+      [
+        "Observación",
+        "La fotografía muestra un ejemplo de competición, no una pauta universal para principiantes."
+      ],
+      [
+        "Aplicación",
+        "Modifica carga, altura de partida y rango para ajustar la tarea."
+      ]
+    ],
+    "question": "¿La fotografía determina la variante adecuada para todos?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo en competición"
+    ],
+    "correct": 1,
+    "feedback": "Las demandas de la tarea y la capacidad individual orientan la selección."
+  },
+  "4:2.3": {
+    "title": "Conducción eléctrica cardíaca",
+    "assets": [
+      "conduction"
+    ],
+    "steps": [
+      [
+        "Inicio",
+        "Localiza el nodo sinoauricular y la propagación por las aurículas."
+      ],
+      [
+        "Conducción",
+        "Observa nodo auriculoventricular y sistema que lleva la activación a los ventrículos."
+      ]
+    ],
+    "question": "¿La conducción eléctrica equivale a la fuerza contráctil?",
+    "options": [
+      "Son idénticas",
+      "Solo durante el ejercicio",
+      "No: coordina la activación, pero no es la contracción"
+    ],
+    "correct": 2,
+    "feedback": "La actividad eléctrica y mecánica se relacionan, pero son distintas."
+  },
+  "4:10": {
+    "title": "Ventilación y demanda de ejercicio",
+    "assets": [],
+    "steps": [
+      [
+        "Esfuerzo moderado",
+        "Observa la evolución de la ventilación y la capacidad de conversar."
+      ],
+      [
+        "Esfuerzo más intenso",
+        "El habla puede dificultarse y la ventilación aumentar de forma desproporcionada."
+      ]
+    ],
+    "question": "¿Una conversación más difícil establece por sí sola un umbral medido en laboratorio?",
+    "options": [
+      "No",
+      "Sí con cualquier persona",
+      "Sí si hay sudor"
+    ],
+    "correct": 0,
+    "feedback": "La prueba del habla es una herramienta práctica, no una medición directa de umbrales."
+  },
+  "4:13.4": {
+    "title": "Utiliza la prueba del habla",
+    "assets": [],
+    "steps": [
+      [
+        "Conversación",
+        "Una frase cómoda puede aportar una señal de intensidad tolerable."
+      ],
+      [
+        "Limitación",
+        "Contrasta con esfuerzo percibido, síntomas y carga externa."
+      ]
+    ],
+    "question": "¿Qué uso es más defendible?",
+    "options": [
+      "Utilizar el habla como único diagnóstico",
+      "Integrar la señal con otras medidas",
+      "Ignorar los síntomas si se puede hablar"
+    ],
+    "correct": 1,
+    "feedback": "Triangular indicadores mejora la interpretación individual."
+  },
+  "5:3": {
+    "title": "Respuesta aguda y adaptación",
+    "assets": [],
+    "steps": [
+      [
+        "Sesión",
+        "Observa una respuesta inmediata a una carga."
+      ],
+      [
+        "Semanas",
+        "Distingue una adaptación sostenida de la variación puntual."
+      ]
+    ],
+    "question": "¿Una subida hormonal tras una sesión demuestra crecimiento muscular futuro?",
+    "options": [
+      "Sí",
+      "Solo con intensidad alta",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "Una respuesta aguda no demuestra por sí sola una adaptación crónica."
+  },
+  "5:4": {
+    "title": "Cortisol: interpreta el contexto",
+    "assets": [
+      "endocrine"
+    ],
+    "steps": [
+      [
+        "Origen",
+        "Localiza las glándulas suprarrenales."
+      ],
+      [
+        "Contexto",
+        "El momento del día, el ejercicio y otras variables modifican la señal."
+      ]
+    ],
+    "question": "¿La apariencia física permite diagnosticar exceso de cortisol?",
+    "options": [
+      "No",
+      "Sí si existe grasa abdominal",
+      "Solo en deportistas"
+    ],
+    "correct": 0,
+    "feedback": "Los síntomas o la apariencia aislados no permiten establecer ese diagnóstico."
+  },
+  "5:10": {
+    "title": "Sueño y capacidad del día",
+    "assets": [],
+    "steps": [
+      [
+        "Datos",
+        "Contrasta duración, calidad percibida y rendimiento habitual."
+      ],
+      [
+        "Ajuste",
+        "Una decisión de entrenamiento considera la respuesta real, no una sola noche."
+      ]
+    ],
+    "question": "Tras dormir peor, ¿cuál es el primer criterio útil?",
+    "options": [
+      "Eliminar automáticamente toda actividad",
+      "Revisar el contexto y ajustar si procede",
+      "Duplicar intensidad para compensar"
+    ],
+    "correct": 1,
+    "feedback": "El ajuste debe responder a capacidad, síntomas y objetivo."
+  },
+  "5:11": {
+    "title": "Localiza el metabolismo oxidativo",
+    "assets": [
+      "mito"
+    ],
+    "steps": [
+      [
+        "Matriz",
+        "Observa la matriz mitocondrial, relacionada con rutas como el ciclo de Krebs."
+      ],
+      [
+        "Membrana interna",
+        "Localiza crestas y membrana interna, donde actúan la cadena respiratoria y ATP sintasa."
+      ]
+    ],
+    "question": "¿Dónde se localiza la cadena respiratoria mitocondrial?",
+    "options": [
+      "En los meniscos",
+      "En la membrana externa exclusivamente",
+      "En la membrana interna"
+    ],
+    "correct": 2,
+    "feedback": "La organización de la mitocondria permite el acoplamiento entre transporte electrónico y síntesis de ATP."
+  },
+  "6:4": {
+    "title": "Especificidad y transferencia",
+    "assets": [],
+    "steps": [
+      [
+        "Tarea",
+        "Identifica el resultado deseado: fuerza, capacidad o habilidad."
+      ],
+      [
+        "Transferencia",
+        "Elige estímulos que compartan demandas relevantes y comprueba su efecto."
+      ]
+    ],
+    "question": "¿Qué demuestra mejor la transferencia?",
+    "options": [
+      "Mejora en la tarea de interés",
+      "Que dos ejercicios se parezcan visualmente",
+      "Que se sude más"
+    ],
+    "correct": 0,
+    "feedback": "La transferencia se comprueba por los resultados relevantes."
+  },
+  "6:7": {
+    "title": "Recuperación entre exposiciones",
+    "assets": [],
+    "steps": [
+      [
+        "Estímulo",
+        "Compara el trabajo realizado y la demanda."
+      ],
+      [
+        "Respuesta",
+        "Revisa rendimiento, fatiga, tolerancia y posibilidad de repetir trabajo de calidad."
+      ]
+    ],
+    "question": "¿La recuperación se decide solo por un número fijo de horas?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo con entrenamiento de fuerza"
+    ],
+    "correct": 1,
+    "feedback": "La recuperación depende de la dosis, la persona y el contexto."
+  },
+  "6:17": {
+    "title": "Gestión de fatiga",
+    "assets": [],
+    "steps": [
+      [
+        "Señales",
+        "Compara rendimiento a igual tarea en condiciones similares."
+      ],
+      [
+        "Ajuste",
+        "Si la fatiga reduce calidad repetidamente, revisa dosis, descanso y otros factores."
+      ]
+    ],
+    "question": "¿Una mala repetición identifica por sí sola fatiga del sistema nervioso central?",
+    "options": [
+      "Sí",
+      "Sí si es un ejercicio pesado",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "Describe primero la observación; evita atribuir mecanismos no medidos."
+  },
+  "6:19": {
+    "title": "Progreso: compara condiciones",
+    "assets": [],
+    "steps": [
+      [
+        "Resultado",
+        "Registra una capacidad o tarea relevante."
+      ],
+      [
+        "Proceso",
+        "Comprueba asistencia, trabajo y condiciones de medición."
+      ]
+    ],
+    "question": "¿Qué comparación aporta más información?",
+    "options": [
+      "La misma prueba bajo condiciones comparables",
+      "Dos pruebas distintas sin registro",
+      "La sensación de un día aislado"
+    ],
+    "correct": 0,
+    "feedback": "Comparabilidad y tendencias ayudan a interpretar cambios."
+  },
+  "7:4": {
+    "title": "Interpreta una cifra nutricional",
+    "assets": [],
+    "steps": [
+      [
+        "Estudio",
+        "Comprueba población, intervención, comparador y resultado."
+      ],
+      [
+        "Aplicación",
+        "Distingue un efecto medio de una respuesta individual."
+      ]
+    ],
+    "question": "¿Una media de un estudio prescribe automáticamente la cantidad de todos?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo si la muestra es grande"
+    ],
+    "correct": 1,
+    "feedback": "La aplicabilidad depende del contexto y la pregunta."
+  },
+  "7:6": {
+    "title": "Peso y composición corporal",
+    "assets": [],
+    "steps": [
+      [
+        "Medición",
+        "El peso incluye agua, glucógeno, tejido magro y grasa."
+      ],
+      [
+        "Tendencia",
+        "Observa varias mediciones comparables y otros indicadores relevantes."
+      ]
+    ],
+    "question": "¿Un descenso de 1 kg en un día equivale necesariamente a grasa perdida?",
+    "options": [
+      "Sí",
+      "Solo si se hizo cardio",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "El peso puede fluctuar por diferentes componentes."
+  },
+  "7:18": {
+    "title": "Suplementos: decisión basada en evidencia",
+    "assets": [],
+    "steps": [
+      [
+        "Necesidad",
+        "Define el problema concreto y si existe una alternativa alimentaria."
+      ],
+      [
+        "Calidad y seguridad",
+        "Revisa evidencia, riesgos y posibles conflictos de interés."
+      ]
+    ],
+    "question": "¿Qué conviene hacer antes de recomendar un suplemento?",
+    "options": [
+      "Valorar necesidad, evidencia y competencia",
+      "Seleccionar el de mayor comisión",
+      "Elegir según el anuncio"
+    ],
+    "correct": 0,
+    "feedback": "La recomendación debe estar justificada y respetar los límites profesionales."
+  },
+  "8:4": {
+    "title": "Anamnesis: pregunta y confirma",
+    "assets": [],
+    "steps": [
+      [
+        "Escucha",
+        "Recoge objetivos, actividad, contexto y limitaciones pertinentes."
+      ],
+      [
+        "Confirmación",
+        "Resume lo comprendido y evita atribuir causas clínicas."
+      ]
+    ],
+    "question": "¿Qué pregunta aporta información útil?",
+    "options": [
+      "¿Por qué no tienes disciplina?",
+      "¿Qué tareas te cuestan y en qué condiciones?",
+      "¿Cuál crees que es tu diagnóstico?"
+    ],
+    "correct": 1,
+    "feedback": "Las preguntas descriptivas ayudan a identificar necesidades sin diagnosticar."
+  },
+  "8:9": {
+    "title": "Selecciona una prueba útil",
+    "assets": [],
+    "steps": [
+      [
+        "Pregunta",
+        "Define qué decisión necesitas tomar."
+      ],
+      [
+        "Prueba",
+        "Comprueba seguridad, validez, fiabilidad y viabilidad."
+      ]
+    ],
+    "question": "¿Qué prueba debe elegirse?",
+    "options": [
+      "La más agotadora",
+      "La que utiliza más tecnología",
+      "La que aporta información útil para la decisión"
+    ],
+    "correct": 2,
+    "feedback": "Medir más no equivale a evaluar mejor."
+  },
+  "8:13": {
+    "title": "Observa el movimiento",
+    "assets": [
+      "squat"
+    ],
+    "steps": [
+      [
+        "Descripción",
+        "Registra rango, apoyos y ejecución en una tarea definida."
+      ],
+      [
+        "Comparación",
+        "Modifica una variable y observa si cambia la respuesta."
+      ]
+    ],
+    "question": "¿Qué descripción es más verificable?",
+    "options": [
+      "El rango disminuye al aumentar la carga",
+      "La persona tiene una mala anatomía",
+      "Su cuerpo está desalineado para siempre"
+    ],
+    "correct": 0,
+    "feedback": "Las observaciones deben ser específicas y comprobables."
+  },
+  "8:20": {
+    "title": "Reevaluación con criterio",
+    "assets": [],
+    "steps": [
+      [
+        "Referencia",
+        "Recupera el objetivo y la línea base."
+      ],
+      [
+        "Comparación",
+        "Repite un procedimiento útil y registra condiciones."
+      ]
+    ],
+    "question": "¿Cuándo conviene cambiar el programa?",
+    "options": [
+      "Siempre que cambie una cifra",
+      "Cuando la evidencia y contexto lo justifiquen",
+      "Cada día para evitar adaptación"
+    ],
+    "correct": 1,
+    "feedback": "La reevaluación debe orientar una decisión, no generar cambios por rutina."
+  },
+  "9:8.2": {
+    "title": "Bisagra y levantamiento desde el suelo",
+    "assets": [
+      "deadlift"
+    ],
+    "steps": [
+      [
+        "Ejemplo",
+        "Observa una tarea real de competición; no constituye una técnica obligatoria."
+      ],
+      [
+        "Ajuste",
+        "Compara altura inicial, carga y recorrido según objetivo y capacidad."
+      ]
+    ],
+    "question": "¿Qué modificación puede facilitar una tarea inicial de levantamiento?",
+    "options": [
+      "Exigir siempre la misma carga de competición",
+      "Aumentar carga pese a pérdida de control",
+      "Elevar el punto de partida si resulta adecuado"
+    ],
+    "correct": 2,
+    "feedback": "La altura de inicio es una variable de adaptación, no un juicio sobre la persona."
+  },
+  "9:8.3": {
+    "title": "Zancada y apoyo unilateral",
+    "assets": [
+      "lunge"
+    ],
+    "steps": [
+      [
+        "Apoyos",
+        "Observa posición de pies y base de soporte."
+      ],
+      [
+        "Progresión",
+        "Ajusta apoyo externo, rango o carga según capacidad."
+      ]
+    ],
+    "question": "¿Qué variable permite adaptar una zancada sin aumentar carga?",
+    "options": [
+      "Apoyo y rango de movimiento",
+      "Solo el peso externo",
+      "Ninguna"
+    ],
+    "correct": 0,
+    "feedback": "El apoyo y el rango modifican las demandas de la tarea."
+  },
+  "9:8.4": {
+    "title": "Empuje horizontal",
+    "assets": [
+      "pushup"
+    ],
+    "steps": [
+      [
+        "Tarea",
+        "Identifica el empuje del cuerpo respecto al apoyo."
+      ],
+      [
+        "Variantes",
+        "Cambiar inclinación o apoyos altera la demanda y permite graduar la dificultad."
+      ]
+    ],
+    "question": "¿Cómo puede adaptarse una flexión a menor demanda?",
+    "options": [
+      "Aumentar velocidad a cualquier precio",
+      "Modificar la inclinación o apoyo",
+      "Eliminar el control"
+    ],
+    "correct": 1,
+    "feedback": "La geometría de apoyo modifica las demandas mecánicas."
+  },
+  "9:8.5": {
+    "title": "Tracción horizontal",
+    "assets": [
+      "row"
+    ],
+    "steps": [
+      [
+        "Observación",
+        "Identifica el desplazamiento del cuerpo respecto a los agarres."
+      ],
+      [
+        "Variación",
+        "Cambiar la inclinación y la posición de apoyo puede modificar la carga relativa."
+      ]
+    ],
+    "question": "¿La única manera de progresar es añadir peso externo?",
+    "options": [
+      "Sí",
+      "Solo con máquinas",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "También pueden modificarse palancas, recorrido y otros parámetros de la tarea."
+  },
+  "9:10": {
+    "title": "Rango y tolerancia",
+    "assets": [],
+    "steps": [
+      [
+        "Objetivo",
+        "Define la amplitud necesaria para la tarea."
+      ],
+      [
+        "Adaptación",
+        "Valora control y respuesta a la exposición progresiva."
+      ]
+    ],
+    "question": "¿Un mayor rango es siempre mejor?",
+    "options": [
+      "No; depende de la tarea",
+      "Sí en cualquier ejercicio",
+      "Solo si se fuerza"
+    ],
+    "correct": 0,
+    "feedback": "El rango debe responder al objetivo y a la tolerancia."
+  },
+  "9:13": {
+    "title": "Regresión y progresión de una tarea",
+    "assets": [
+      "squat"
+    ],
+    "steps": [
+      [
+        "Regresión",
+        "Conserva el propósito reduciendo una demanda que impide realizar la tarea."
+      ],
+      [
+        "Progresión",
+        "Aumenta la exigencia cuando la persona puede tolerarla y controlarla."
+      ]
+    ],
+    "question": "¿Qué significa regresar una tarea?",
+    "options": [
+      "Que el cliente ha fracasado",
+      "Que se ajusta la demanda al objetivo y capacidad",
+      "Que debe abandonarse el objetivo"
+    ],
+    "correct": 1,
+    "feedback": "Las adaptaciones de tarea son decisiones profesionales, no juicios morales."
+  },
+  "10:5": {
+    "title": "Inspección antes de la sesión",
+    "assets": [],
+    "steps": [
+      [
+        "Entorno",
+        "Revisa estabilidad del material, accesos y condiciones."
+      ],
+      [
+        "Persona",
+        "Pregunta por cambios relevantes y confirma que la tarea es compatible."
+      ]
+    ],
+    "question": "¿Qué debe hacerse si un soporte presenta un defecto que compromete seguridad?",
+    "options": [
+      "Usarlo con menos peso sin comprobar",
+      "Dejarlo para después",
+      "Retirarlo del uso y gestionar la incidencia"
+    ],
+    "correct": 2,
+    "feedback": "Un control preventivo evita exponer a la persona al peligro."
+  },
+  "10:10": {
+    "title": "Decisión ante dolor durante una tarea",
+    "assets": [],
+    "steps": [
+      [
+        "Descripción",
+        "Pregunta por inicio, localización, evolución y relación con el movimiento."
+      ],
+      [
+        "Respuesta",
+        "No atribuyas un diagnóstico; modifica o detén según contexto y protocolo."
+      ]
+    ],
+    "question": "¿Qué dato es más útil para documentar?",
+    "options": [
+      "Cuándo aparece y qué tarea lo desencadena",
+      "La lesión que suponemos",
+      "Una etiqueta genérica de debilidad"
+    ],
+    "correct": 0,
+    "feedback": "Describir hechos ayuda a tomar decisiones y coordinar valoración."
+  },
+  "10:17": {
+    "title": "Ética en publicidad",
+    "assets": [],
+    "steps": [
+      [
+        "Afirmación",
+        "Distingue un resultado observado de una promesa universal."
+      ],
+      [
+        "Responsabilidad",
+        "Evita testimonios o cifras que induzcan a conclusiones no respaldadas."
+      ]
+    ],
+    "question": "¿Qué mensaje resulta más defendible?",
+    "options": [
+      "Garantizar el mismo resultado a todos",
+      "Explicar el servicio, límites y variabilidad",
+      "Prometer una curación clínica"
+    ],
+    "correct": 1,
+    "feedback": "La comunicación debe ser veraz y no atribuir resultados garantizados."
+  }
+})
+
 function resolveLevelOneExploration(module: unknown, title:string, parent:string, first:boolean) {
   const sub = /^(\d+\.\d+)\./.exec(title)?.[1]
   const chapter = /^(\d+)\.\s/.exec(parent)?.[1]
@@ -1438,7 +2596,7 @@ function ScientificFigure({asset}:{asset:VisualAsset}) {
   const source='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(asset.file)
   return <figure className={styles.scientificFigure}>
     {failed ? <p role="status">No se pudo cargar el recurso externo. <a href={source} target="_blank" rel="noreferrer">Consultar figura original</a>.</p> :
-      <a href={asset.src} target="_blank" rel="noreferrer" aria-label="Ampliar ilustración"><img src={asset.src} alt={asset.alt} referrerPolicy="no-referrer" onError={()=>setFailed(true)}/></a>}
+      <a href={asset.src} target="_blank" rel="noreferrer" aria-label="Ampliar ilustración"><img src={asset.src} alt={asset.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/></a>}
     <figcaption>{asset.alt}. <a href={source} target="_blank" rel="noreferrer">{asset.credit}</a> · <a href={asset.licenceUrl} target="_blank" rel="noreferrer">{asset.licence}</a> · Sin modificaciones. <a href={asset.src} target="_blank" rel="noreferrer">Ampliar</a>.</figcaption>
   </figure>
 }
