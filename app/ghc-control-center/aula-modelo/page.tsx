@@ -1460,6 +1460,261 @@ function ScientificExploration({data}:{data:Exploration}) {
   </section>
 }
 
+
+type LabInput = {label:string;unit:string;min:number;max:number;step:number;initial:number}
+type NumericSpec = {title:string;description:string;inputs:LabInput[];kind:string;insight:string}
+const numericLabs: Record<string,NumericSpec> = {
+  "3:7.4": {
+    "title": "Torque: misma fuerza, distinto brazo de momento",
+    "description": "Modelo de una fuerza perpendicular al brazo de momento. No calcula la carga interna real de una articulación.",
+    "inputs": [
+      {
+        "label": "Fuerza",
+        "unit": "N",
+        "min": 0,
+        "max": 500,
+        "step": 10,
+        "initial": 200
+      },
+      {
+        "label": "Brazo perpendicular",
+        "unit": "cm",
+        "min": 5,
+        "max": 60,
+        "step": 1,
+        "initial": 25
+      }
+    ],
+    "kind": "torque",
+    "insight": "Cambia solo el brazo de momento: observa por qué la misma fuerza no implica el mismo momento externo."
+  },
+  "4:4.3": {
+    "title": "Gasto cardíaco: dos variables, un resultado",
+    "description": "Modelo aritmético simplificado; los valores no son una predicción individual.",
+    "inputs": [
+      {
+        "label": "Frecuencia cardíaca",
+        "unit": "lat/min",
+        "min": 40,
+        "max": 200,
+        "step": 5,
+        "initial": 75
+      },
+      {
+        "label": "Volumen sistólico",
+        "unit": "ml/lat",
+        "min": 40,
+        "max": 160,
+        "step": 5,
+        "initial": 80
+      }
+    ],
+    "kind": "cardiac",
+    "insight": "Compara una frecuencia más alta y un volumen sistólico menor. Ambos pueden producir un gasto similar."
+  },
+  "4:12.3": {
+    "title": "Principio de Fick: transporte y extracción de oxígeno",
+    "description": "Datos hipotéticos. Calcula VO₂ con gasto cardíaco y diferencia arteriovenosa; no estima ni mide el VO₂ máximo.",
+    "inputs": [
+      {
+        "label": "Gasto cardíaco",
+        "unit": "L/min",
+        "min": 3,
+        "max": 30,
+        "step": 1,
+        "initial": 5
+      },
+      {
+        "label": "Diferencia arteriovenosa",
+        "unit": "ml O₂/L sangre",
+        "min": 30,
+        "max": 180,
+        "step": 5,
+        "initial": 50
+      }
+    ],
+    "kind": "fick",
+    "insight": "Aumenta la diferencia arteriovenosa manteniendo el gasto. El consumo de O₂ cambia aunque el flujo sea el mismo."
+  },
+  "4:12.1": {
+    "title": "VO₂ absoluto y relativo",
+    "description": "Ejercicio de conversión de unidades, no prueba de aptitud clínica.",
+    "inputs": [
+      {
+        "label": "Consumo absoluto",
+        "unit": "ml O₂/min",
+        "min": 500,
+        "max": 6000,
+        "step": 100,
+        "initial": 3000
+      },
+      {
+        "label": "Masa corporal",
+        "unit": "kg",
+        "min": 40,
+        "max": 140,
+        "step": 1,
+        "initial": 75
+      }
+    ],
+    "kind": "relative",
+    "insight": "Mantén el consumo absoluto y cambia la masa. El valor relativo cambia sin que cambie el consumo absoluto."
+  },
+  "6:9.3": {
+    "title": "Volumen externo: compara dos sesiones",
+    "description": "Para un mismo ejercicio, usa repeticiones totales y carga externa. El tonelaje no mide por sí solo el estímulo ni la fatiga.",
+    "inputs": [
+      {
+        "label": "Repeticiones totales",
+        "unit": "rep",
+        "min": 5,
+        "max": 100,
+        "step": 1,
+        "initial": 30
+      },
+      {
+        "label": "Carga externa",
+        "unit": "kg",
+        "min": 0,
+        "max": 150,
+        "step": 2.5,
+        "initial": 50
+      }
+    ],
+    "kind": "volume",
+    "insight": "Una carga menor con más repeticiones puede dar el mismo tonelaje. Compara además esfuerzo y ejecución."
+  },
+  "7:5": {
+    "title": "Balance energético: un modelo de un día",
+    "description": "Ejemplo teórico. No es una prescripción de dieta ni predice pérdida de peso a largo plazo.",
+    "inputs": [
+      {
+        "label": "Ingesta",
+        "unit": "kcal/día",
+        "min": 1200,
+        "max": 4000,
+        "step": 100,
+        "initial": 2400
+      },
+      {
+        "label": "Gasto",
+        "unit": "kcal/día",
+        "min": 1200,
+        "max": 4000,
+        "step": 100,
+        "initial": 2500
+      }
+    ],
+    "kind": "balance",
+    "insight": "Los componentes del gasto y la ingesta varían. No extrapoles un balance de un día a una pérdida fija de grasa."
+  },
+  "7:7.1": {
+    "title": "Proteína: convierte una referencia relativa",
+    "description": "Ejercicio de cálculo con masa corporal y una cifra hipotética, no recomendación personalizada.",
+    "inputs": [
+      {
+        "label": "Masa corporal",
+        "unit": "kg",
+        "min": 40,
+        "max": 130,
+        "step": 1,
+        "initial": 75
+      },
+      {
+        "label": "Referencia elegida",
+        "unit": "g/kg/día",
+        "min": 0.5,
+        "max": 2.5,
+        "step": 0.1,
+        "initial": 1.6
+      }
+    ],
+    "kind": "protein",
+    "insight": "La cifra en gramos cambia con la masa. Su pertinencia depende del contexto y la competencia profesional."
+  },
+  "8:10.3": {
+    "title": "Cambio observado frente al error",
+    "description": "Ejemplo de una variable medida en kg, con un cambio mínimo detectable supuesto de 3 kg. No es un valor universal.",
+    "inputs": [
+      {
+        "label": "Medición inicial",
+        "unit": "kg",
+        "min": 10,
+        "max": 70,
+        "step": 0.5,
+        "initial": 40
+      },
+      {
+        "label": "Medición posterior",
+        "unit": "kg",
+        "min": 10,
+        "max": 70,
+        "step": 0.5,
+        "initial": 42
+      }
+    ],
+    "kind": "measurement",
+    "insight": "Un cambio menor que el umbral supuesto no demuestra por sí solo un cambio real; un cambio detectable no equivale automáticamente a relevancia."
+  },
+  "8:14.3": {
+    "title": "Repeticiones submáximas: compara dos pruebas",
+    "description": "Ejemplo de una prueba de repeticiones con carga fija y el mismo procedimiento.",
+    "inputs": [
+      {
+        "label": "Primera prueba",
+        "unit": "rep",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "initial": 10
+      },
+      {
+        "label": "Segunda prueba",
+        "unit": "rep",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "initial": 13
+      }
+    ],
+    "kind": "reps",
+    "insight": "Compara con la misma carga y el mismo criterio técnico. La familiarización y el contexto también influyen."
+  }
+}
+function resolveNumericLab(module:unknown,title:string,parent:string,first:boolean) {
+  const sub = /^(\d+\.\d+)\./.exec(title)?.[1]
+  const chapter = /^(\d+)\.\s/.exec(parent)?.[1]
+  return (sub ? numericLabs[String(module)+':'+sub] : undefined)
+    ?? (first && chapter ? numericLabs[String(module)+':'+chapter] : undefined)
+}
+function NumericLab({data}:{data:NumericSpec}) {
+  const [values,setValues]=useState(data.inputs.map(i=>i.initial))
+  const [a,b]=values
+  let label='Resultado', unit='', result=0
+  switch(data.kind) {
+    case 'torque':label='Momento externo';unit='N·m';result=a*b/100;break
+    case 'cardiac':label='Gasto cardíaco';unit='L/min';result=a*b/1000;break
+    case 'fick':label='Consumo de oxígeno';unit='ml O₂/min';result=a*b;break
+    case 'relative':label='VO₂ relativo';unit='ml O₂/kg/min';result=a/b;break
+    case 'volume':label='Tonelaje externo';unit='kg·rep';result=a*b;break
+    case 'balance':label='Balance teórico';unit='kcal/día';result=a-b;break
+    case 'protein':label='Cantidad calculada';unit='g/día';result=a*b;break
+    case 'measurement':label='Cambio observado';unit='kg';result=b-a;break
+    case 'reps':label='Diferencia';unit='rep';result=b-a;break
+  }
+  const format=(n:number)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(n)
+  return <section className={styles.scienceLab} aria-label={data.title}>
+    <div className={styles.scienceLabHeader}><small>LABORATORIO CUANTITATIVO · EXPERIMENTA</small><h3>{data.title}</h3><p>{data.description}</p></div>
+    <div className={styles.scienceDetail}>
+      {data.inputs.map((input,i)=><label key={input.label}>{input.label}: <strong>{format(values[i])} {input.unit}</strong><input type="range" min={input.min} max={input.max} step={input.step} value={values[i]} onChange={e=>setValues(prev=>prev.map((value,j)=>j===i?Number(e.target.value):value))}/></label>)}
+      <div className={styles.scienceMetrics} aria-live="polite"><div>{label}<strong>{format(result)} {unit}</strong></div><div>Variables<strong>{format(a)} · {format(b)}</strong></div></div>
+      {(data.kind==='measurement')&&<p><strong>{Math.abs(result)>=3?'Alcanza el umbral hipotético.':'No alcanza el umbral hipotético.'}</strong> Compara la magnitud absoluta con 3 kg.</p>}
+      <p>{data.insight}</p>
+      <button type="button" className={styles.secondaryButton} onClick={()=>setValues(data.inputs.map(i=>i.initial))}>Restablecer ejemplo</button>
+    </div>
+  </section>
+}
+
 function VentilationLab() {
   const [volume,setVolume]=useState(500)
   const [rate,setRate]=useState(12)
@@ -1578,6 +1833,8 @@ export default function AcademicAulaModel() {
     ? resolveExploration(model.module,section.title,section.parentTitle,section.unitIndex)
       ?? resolveLevelOneExploration(model.module,section.title,section.parentTitle,firstChapterUnit)
     : null
+  const numericLab = model && section && levelOneBatches.has(model.id) && Number(model.level)===1
+    ? resolveNumericLab(model.module,section.title,section.parentTitle,firstChapterUnit) : undefined
   const activeUnitNumber = section?.unitIndex && section.unitIndex > 0
     ? ' · Apartado ' + section.unitIndex : ''
 
@@ -1779,6 +2036,7 @@ export default function AcademicAulaModel() {
               </div>
               <div className={styles.reading}>
                 {supplementaryLab && <ScientificExploration key={section.id} data={supplementaryLab}/>}
+                {numericLab && <NumericLab key={section.id+':numeric'} data={numericLab}/>}
                 {Number(model.module)===4 && section.title.startsWith('8.3.') && <VentilationLab key={section.id}/>}
                 {section.blocks.map((block, index) => Number(model.module)===4 && section.title.startsWith('2.1.') && block.kind==='image' ? <details key={index} className={styles.sourceFigure}><summary>Ver esquema original del Word</summary><StudyBlock block={block} index={index} batchId={model.id}/></details> : <StudyBlock key={index} block={block} index={index} batchId={model.id} />)}
               </div>
