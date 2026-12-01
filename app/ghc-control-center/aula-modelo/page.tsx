@@ -311,6 +311,1118 @@ const scienceLabs: Record<string,Exploration> = {
   }
 }
 
+
+// Level 1 supplemental, non-official formative activities; original Word remains unchanged.
+Object.assign(scienceMedia, {
+  "planes": {
+    "file": "Human_anatomy_planes-ES.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Human_anatomy_planes-ES.png",
+    "alt": "Planos anatómicos del cuerpo humano",
+    "credit": "YassineMrabet; versión española Mario modesto",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "bones": {
+    "file": "Blausen_0229_ClassificationofBones.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/77/Blausen_0229_ClassificationofBones.png",
+    "alt": "Clasificación de huesos según su forma",
+    "credit": "BruceBlaus / Blausen Medical",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "joint": {
+    "file": "Synovial_Joint.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/15/Synovial_Joint.png",
+    "alt": "Corte de una articulación sinovial",
+    "credit": "BruceBlaus",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "spine": {
+    "file": "Human_vertebral_column.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/55/Human_vertebral_column.png",
+    "alt": "Columna vertebral y regiones anatómicas",
+    "credit": "BruceBlaus / Blausen Medical",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "knee": {
+    "file": "Blausen_0597_KneeAnatomy_Side-es.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Blausen_0597_KneeAnatomy_Side-es.png",
+    "alt": "Anatomía lateral de la rodilla",
+    "credit": "BruceBlaus; versión de Senda1234",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "hip": {
+    "file": "Blausen_0488_HipAnatomy.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/00/Blausen_0488_HipAnatomy.png",
+    "alt": "Articulación de la cadera",
+    "credit": "BruceBlaus / Blausen Medical",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "foot": {
+    "file": "Blausen_0411_FootAnatomy.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Blausen_0411_FootAnatomy.png",
+    "alt": "Anatomía ósea del pie",
+    "credit": "BruceBlaus / Blausen Medical; recorte existente Doc James",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "shoulder": {
+    "file": "Blausen_0797_ShoulderJoint.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Blausen_0797_ShoulderJoint.png",
+    "alt": "Articulación del hombro",
+    "credit": "BruceBlaus / Blausen Medical",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "muscle": {
+    "file": "Blausen_0801_SkeletalMuscle_esp.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Blausen_0801_SkeletalMuscle_esp.png",
+    "alt": "Organización de la fibra muscular esquelética",
+    "credit": "BruceBlaus; versión española Posible2006",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "sarcomere": {
+    "file": "Sarcomere_esp.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/91/Sarcomere_esp.png",
+    "alt": "Sarcómero, miofibrilla y filamentos",
+    "credit": "Marek M; versión española Posible2006",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "neuron": {
+    "file": "Blausen_0657_MultipolarNeuron.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/10/Blausen_0657_MultipolarNeuron.png",
+    "alt": "Neurona multipolar",
+    "credit": "BruceBlaus; versión existente CFCF",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "abdomen": {
+    "file": "1112_Muscles_of_the_Abdomen.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/50/1112_Muscles_of_the_Abdomen.jpg",
+    "alt": "Capas de la musculatura abdominal",
+    "credit": "OpenStax (archivo de 2016)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "myocardium": {
+    "file": "Heart_myocardium_diagram.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Heart_myocardium_diagram.jpg",
+    "alt": "Músculo cardíaco y arterias coronarias",
+    "credit": "Patrick J. Lynch, ilustrador médico; C. Carl Jaffe, MD",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "coronaries": {
+    "file": "Blausen_0261_CoronaryVessels_Posterior-es.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/83/Blausen_0261_CoronaryVessels_Posterior-es.png",
+    "alt": "Vista posterior de los vasos coronarios",
+    "credit": "BruceBlaus; traducción Ortisa",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "endocrine": {
+    "file": "Blausen_0345_EndocrineSystem_Female2.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Blausen_0345_EndocrineSystem_Female2.png",
+    "alt": "Glándulas del sistema endocrino",
+    "credit": "BruceBlaus / Blausen Medical",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "krebs": {
+    "file": "Krebs_cycle.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/43/Krebs_cycle.png",
+    "alt": "Diagrama bioquímico del ciclo del ácido cítrico",
+    "credit": "Mplanine",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "squat": {
+    "file": "Squatting.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/84/Squatting.jpg",
+    "alt": "Ejemplo de sentadilla como tarea funcional",
+    "credit": "Tokorozawa Namiki, Kozo Nakamura (2016)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "food": {
+    "file": "Healthy_food.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/54/Healthy_food.jpg",
+    "alt": "Fotografía de alimentos: pescado, verduras, fruta y pan",
+    "credit": "National Cancer Institute, imagen 2235; fotógrafo desconocido",
+    "licence": "Dominio público",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "pressure": {
+    "file": "Blood_pressure_testing.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Blood_pressure_testing.jpg",
+    "alt": "Ejemplo de tensiómetro electrónico",
+    "credit": "Idhren",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "aed": {
+    "file": "AED_-_automatic_externial_defibrillator.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/23/AED_-_automatic_externial_defibrillator.jpg",
+    "alt": "Desfibrilador externo automático en un lugar público",
+    "credit": "Naturpuur",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  }
+})
+const levelOneBatches = new Set(["7de72c9d-27f1-46a0-b739-1a51950c9c28","55713439-0d2c-49c6-9f98-2e030ea7f39a","ce2d6757-28b1-4bc8-baa4-81b886d2ef35","aba892fd-022c-4f01-a715-0c1de0139ec2","336bc893-3b69-4971-a6a9-e8754b7d60f5","e48b95c4-105f-4eef-9b0f-5e53402120d2","c4ff1be2-f413-4031-a795-f86bda91316c","c4bd58b4-5f1a-49a6-b571-2f23ddb252f3","1a5a5fc3-d2f4-45d9-a1b8-fe9e2d3fff05","2b794905-1025-4424-add3-f0fd16c5ad93"])
+const levelOneLabs: Record<string,Exploration> = {
+  "1:4": {
+    "title": "Decide dentro de tu competencia",
+    "assets": [],
+    "steps": [
+      [
+        "Cliente sin síntomas",
+        "Una práctica conocida puede enseñarse y adaptarse dentro de la formación del profesional."
+      ],
+      [
+        "Situación clínica",
+        "Una recuperación posquirúrgica requiere coordinación y límites claros."
+      ]
+    ],
+    "question": "¿Cómo actuar ante una petición de diagnóstico?",
+    "options": [
+      "Emitir un diagnóstico",
+      "Explicar el límite y facilitar valoración sanitaria",
+      "Probar hasta reproducir síntomas"
+    ],
+    "correct": 1,
+    "feedback": "El entrenamiento no sustituye la evaluación clínica."
+  },
+  "1:6": {
+    "title": "Decisiones éticas en el gimnasio",
+    "assets": [],
+    "steps": [
+      [
+        "Interés comercial",
+        "Comprueba si la recomendación responde al objetivo del cliente o a una comisión."
+      ],
+      [
+        "Transparencia",
+        "Explica alternativas y conflictos de interés antes de decidir."
+      ]
+    ],
+    "question": "¿Qué debe prevalecer?",
+    "options": [
+      "La comisión",
+      "La venta más rápida",
+      "El interés y la seguridad del cliente"
+    ],
+    "correct": 2,
+    "feedback": "El beneficio comercial nunca justifica una recomendación innecesaria."
+  },
+  "1:9": {
+    "title": "Adherencia: escuchar antes de ajustar",
+    "assets": [],
+    "steps": [
+      [
+        "Escucha",
+        "Pregunta qué impide sostener el programa."
+      ],
+      [
+        "Acuerdo",
+        "Selecciona un cambio viable y comprueba su ejecución."
+      ]
+    ],
+    "question": "Si el cliente no cumple una rutina, ¿qué haces primero?",
+    "options": [
+      "Explorar barreras",
+      "Duplicar la carga",
+      "Culparle"
+    ],
+    "correct": 0,
+    "feedback": "Comprender las barreras permite adaptar el plan sin atribuir intenciones."
+  },
+  "2:2.3": {
+    "title": "Explora los planos del movimiento",
+    "assets": [
+      "planes"
+    ],
+    "steps": [
+      [
+        "Sagital",
+        "Flexión y extensión se describen principalmente en este plano."
+      ],
+      [
+        "Frontal y transversal",
+        "Abducción y aducción: frontal; rotación axial: transversal."
+      ]
+    ],
+    "question": "¿En qué plano se describe principalmente la flexión de rodilla?",
+    "options": [
+      "Frontal",
+      "Sagital",
+      "Transversal"
+    ],
+    "correct": 1,
+    "feedback": "La flexión y extensión se describen respecto al plano sagital."
+  },
+  "2:3": {
+    "title": "El hueso como estructura viva",
+    "assets": [
+      "bones"
+    ],
+    "steps": [
+      [
+        "Forma",
+        "Compara huesos largos, cortos, planos e irregulares."
+      ],
+      [
+        "Función",
+        "Relaciona forma, soporte y transmisión de fuerza; el tejido responde a cargas."
+      ]
+    ],
+    "question": "¿El hueso adulto es un material inerte?",
+    "options": [
+      "Sí",
+      "Solo durante el ejercicio",
+      "No, es tejido vivo"
+    ],
+    "correct": 2,
+    "feedback": "El tejido óseo se remodela en respuesta a factores mecánicos y biológicos."
+  },
+  "2:5.2": {
+    "title": "Dentro de una articulación sinovial",
+    "assets": [
+      "joint"
+    ],
+    "steps": [
+      [
+        "Superficies",
+        "El cartílago recubre superficies articulares y facilita la transmisión de cargas."
+      ],
+      [
+        "Cápsula y cavidad",
+        "La cápsula delimita una cavidad con líquido sinovial."
+      ]
+    ],
+    "question": "¿Qué facilita el deslizamiento articular?",
+    "options": [
+      "Cartílago y líquido sinovial",
+      "Únicamente el músculo",
+      "La ausencia de movimiento"
+    ],
+    "correct": 0,
+    "feedback": "Cartílago y líquido sinovial contribuyen a un contacto con baja fricción."
+  },
+  "2:9": {
+    "title": "Recorre la columna",
+    "assets": [
+      "spine"
+    ],
+    "steps": [
+      [
+        "Regiones",
+        "Localiza la cervical, torácica, lumbar y sacra."
+      ],
+      [
+        "Función",
+        "Relaciona soporte, movilidad y protección neural; las curvas varían entre personas."
+      ]
+    ],
+    "question": "¿Una única postura demuestra ausencia de dolor?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo de pie"
+    ],
+    "correct": 1,
+    "feedback": "La anatomía y la postura aislada no permiten diagnosticar dolor."
+  },
+  "2:10": {
+    "title": "Hombro: movilidad y control",
+    "assets": [
+      "shoulder"
+    ],
+    "steps": [
+      [
+        "Glenohumeral",
+        "Identifica la cabeza humeral y la cavidad glenoidea."
+      ],
+      [
+        "Control",
+        "El movimiento depende también de la escápula y la coordinación muscular."
+      ]
+    ],
+    "question": "¿El hombro funciona de forma aislada de la escápula?",
+    "options": [
+      "Sí",
+      "Solo con carga",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "La coordinación entre las estructuras del complejo del hombro contribuye al movimiento."
+  },
+  "2:12": {
+    "title": "Explora la cadera",
+    "assets": [
+      "hip"
+    ],
+    "steps": [
+      [
+        "Articulación",
+        "Localiza cabeza femoral y acetábulo."
+      ],
+      [
+        "Movimiento",
+        "Relaciona flexión, extensión y rotaciones con la forma articular."
+      ]
+    ],
+    "question": "¿Todos deben alcanzar la misma profundidad de sentadilla?",
+    "options": [
+      "No",
+      "Sí",
+      "Solo los mayores"
+    ],
+    "correct": 0,
+    "feedback": "La variante se selecciona según anatomía, capacidad, objetivo y tolerancia."
+  },
+  "2:13": {
+    "title": "Anatomía de la rodilla",
+    "assets": [
+      "knee"
+    ],
+    "steps": [
+      [
+        "Meniscos",
+        "Observa la relación entre fémur, tibia y estructuras meniscales."
+      ],
+      [
+        "Rótula",
+        "La rótula participa en la transmisión de fuerza del aparato extensor."
+      ]
+    ],
+    "question": "¿La rodilla es una bisagra estrictamente pura?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo en reposo"
+    ],
+    "correct": 1,
+    "feedback": "Su movimiento incluye rodamiento, deslizamiento y rotación."
+  },
+  "2:14": {
+    "title": "Tobillo y pie: soporte y movimiento",
+    "assets": [
+      "foot"
+    ],
+    "steps": [
+      [
+        "Retropié",
+        "Identifica calcáneo y astrágalo."
+      ],
+      [
+        "Mediopié y antepié",
+        "Observa la organización que permite adaptar el apoyo a diferentes tareas."
+      ]
+    ],
+    "question": "¿Una variación de apoyo implica automáticamente lesión?",
+    "options": [
+      "Sí",
+      "Siempre con pronación",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "La interpretación requiere contexto, síntomas y función."
+  },
+  "3:1": {
+    "title": "Del músculo a la función",
+    "assets": [
+      "muscle"
+    ],
+    "steps": [
+      [
+        "Órgano",
+        "El músculo integra tejido contráctil, nervios, vasos y tejido conjuntivo."
+      ],
+      [
+        "Transmisión",
+        "La tensión se transmite a través de tejidos conjuntivos hacia las inserciones."
+      ]
+    ],
+    "question": "¿La fuerza depende exclusivamente de la fibra contráctil?",
+    "options": [
+      "No",
+      "Sí",
+      "Solo de su longitud"
+    ],
+    "correct": 0,
+    "feedback": "La capacidad neural, la arquitectura y las condiciones mecánicas también influyen."
+  },
+  "3:2.2": {
+    "title": "La fibra muscular por dentro",
+    "assets": [
+      "muscle"
+    ],
+    "steps": [
+      [
+        "Fibras",
+        "Las fibras son células musculares que contienen miofibrillas."
+      ],
+      [
+        "Miofibrillas",
+        "Las unidades contráctiles se repiten en serie."
+      ]
+    ],
+    "question": "¿Qué contienen las miofibrillas?",
+    "options": [
+      "Alvéolos",
+      "Sarcómeros",
+      "Meniscos"
+    ],
+    "correct": 1,
+    "feedback": "Los sarcómeros constituyen unidades repetidas de las miofibrillas."
+  },
+  "3:2.3": {
+    "title": "Explora un sarcómero",
+    "assets": [
+      "sarcomere"
+    ],
+    "steps": [
+      [
+        "Límites",
+        "Localiza los discos Z que delimitan el sarcómero."
+      ],
+      [
+        "Filamentos",
+        "Actina y miosina se deslizan entre sí; no se acortan como moléculas."
+      ]
+    ],
+    "question": "¿Qué cambia durante el acortamiento del sarcómero?",
+    "options": [
+      "El tamaño de cada filamento",
+      "La desaparición de actina",
+      "El solapamiento de los filamentos"
+    ],
+    "correct": 2,
+    "feedback": "El deslizamiento modifica el solapamiento y la longitud de la unidad."
+  },
+  "3:3": {
+    "title": "De la señal a la tensión",
+    "assets": [
+      "neuron",
+      "muscle"
+    ],
+    "steps": [
+      [
+        "Señal",
+        "La motoneurona transmite una señal al músculo."
+      ],
+      [
+        "Contracción",
+        "El calcio permite la interacción contráctil y el ATP participa en el ciclo de puentes cruzados."
+      ]
+    ],
+    "question": "¿El ATP interviene solo cuando acaba la contracción?",
+    "options": [
+      "No",
+      "Sí",
+      "Solo en ejercicio aeróbico"
+    ],
+    "correct": 0,
+    "feedback": "El ATP interviene en la función contráctil y en la recuperación de gradientes."
+  },
+  "3:10": {
+    "title": "Capas musculares del tronco",
+    "assets": [
+      "abdomen"
+    ],
+    "steps": [
+      [
+        "Superficial",
+        "Identifica recto abdominal y oblicuo externo."
+      ],
+      [
+        "Profunda",
+        "Observa las capas internas y su orientación; las funciones se coordinan."
+      ]
+    ],
+    "question": "¿Un músculo trabaja siempre aislado del resto?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo con carga ligera"
+    ],
+    "correct": 1,
+    "feedback": "Los movimientos del tronco requieren coordinación de varios tejidos y músculos."
+  },
+  "3:11": {
+    "title": "Anatomía del complejo escapulohumeral",
+    "assets": [
+      "shoulder"
+    ],
+    "steps": [
+      [
+        "Estructura",
+        "Distingue húmero y escápula."
+      ],
+      [
+        "Tarea",
+        "Relaciona la coordinación articular con el empuje y la tracción."
+      ]
+    ],
+    "question": "¿La elección de ejercicio depende solo del nombre de un músculo?",
+    "options": [
+      "Sí",
+      "Solo en máquinas",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "La tarea, el objetivo, la mecánica y la tolerancia también importan."
+  },
+  "3:12": {
+    "title": "Pelvis y extremidad inferior",
+    "assets": [
+      "hip",
+      "knee"
+    ],
+    "steps": [
+      [
+        "Cadera",
+        "Identifica la articulación proximal que transmite fuerzas."
+      ],
+      [
+        "Rodilla",
+        "Relaciona el aparato extensor con las tareas de descenso y ascenso."
+      ]
+    ],
+    "question": "¿Una sentadilla depende de una sola articulación?",
+    "options": [
+      "No",
+      "Sí",
+      "Solo de la rodilla"
+    ],
+    "correct": 0,
+    "feedback": "Cadera, rodilla, tobillo y tronco participan según la tarea."
+  },
+  "4:2.2": {
+    "title": "Miocardio y circulación coronaria",
+    "assets": [
+      "myocardium",
+      "coronaries"
+    ],
+    "steps": [
+      [
+        "Miocardio",
+        "Observa el tejido muscular de la pared cardíaca; genera la fuerza de bombeo."
+      ],
+      [
+        "Coronarias",
+        "Localiza los vasos que suministran sangre al propio corazón. No son las cavidades por las que circula la sangre sistémica."
+      ]
+    ],
+    "question": "¿Qué vasos suministran sangre al miocardio?",
+    "options": [
+      "Venas cavas",
+      "Arterias coronarias",
+      "Arterias pulmonares"
+    ],
+    "correct": 1,
+    "feedback": "La circulación coronaria irriga el músculo cardíaco."
+  },
+  "4:7": {
+    "title": "Presión arterial: el procedimiento importa",
+    "assets": [
+      "pressure"
+    ],
+    "steps": [
+      [
+        "Preparación",
+        "Emplea un dispositivo validado y un manguito apropiado."
+      ],
+      [
+        "Estandarización",
+        "Repite la medición en condiciones comparables; una cifra aislada no constituye diagnóstico."
+      ]
+    ],
+    "question": "¿Qué mejora la comparabilidad?",
+    "options": [
+      "Medir justo tras correr",
+      "Cambiar de brazo cada vez sin registrarlo",
+      "Mantener condiciones y procedimiento"
+    ],
+    "correct": 2,
+    "feedback": "El contexto de medición modifica el resultado."
+  },
+  "5:2": {
+    "title": "Mapa del sistema endocrino",
+    "assets": [
+      "endocrine"
+    ],
+    "steps": [
+      [
+        "Órganos",
+        "Identifica hipófisis, tiroides, suprarrenales y páncreas."
+      ],
+      [
+        "Señales",
+        "Las hormonas actúan sobre tejidos con receptores; su función depende del contexto."
+      ]
+    ],
+    "question": "¿Todas las hormonas son producidas por una sola glándula?",
+    "options": [
+      "No",
+      "Sí",
+      "Solo durante el ejercicio"
+    ],
+    "correct": 0,
+    "feedback": "El sistema endocrino es una red de órganos y tejidos."
+  },
+  "5:7": {
+    "title": "Regulación de la glucosa",
+    "assets": [
+      "endocrine"
+    ],
+    "steps": [
+      [
+        "Insulina",
+        "Favorece el uso y almacenamiento de glucosa en determinados tejidos."
+      ],
+      [
+        "Glucagón y ejercicio",
+        "El glucagón favorece la producción hepática de glucosa; la contracción también modula su captación."
+      ]
+    ],
+    "question": "¿La contracción muscular puede favorecer la captación de glucosa?",
+    "options": [
+      "No",
+      "Sí",
+      "Solo si no hay insulina"
+    ],
+    "correct": 1,
+    "feedback": "La contracción activa mecanismos de captación adicionales a la señal de insulina."
+  },
+  "5:9": {
+    "title": "Explora una neurona",
+    "assets": [
+      "neuron"
+    ],
+    "steps": [
+      [
+        "Recepción",
+        "Las dendritas reciben señales."
+      ],
+      [
+        "Transmisión",
+        "El axón conduce potenciales de acción hacia otras células."
+      ]
+    ],
+    "question": "¿Qué estructura conduce el impulso a distancia?",
+    "options": [
+      "El núcleo únicamente",
+      "El tejido óseo",
+      "El axón"
+    ],
+    "correct": 2,
+    "feedback": "El axón transmite señales eléctricas a otras células."
+  },
+  "5:11.3": {
+    "title": "Metabolismo oxidativo: ciclo de Krebs",
+    "assets": [
+      "krebs"
+    ],
+    "steps": [
+      [
+        "Entrada",
+        "El acetil-CoA aporta carbonos al ciclo."
+      ],
+      [
+        "Transporte de electrones",
+        "Se producen equivalentes reductores como NADH y FADH₂; la cadena respiratoria utiliza sus electrones."
+      ]
+    ],
+    "question": "¿El ciclo de Krebs funciona como una máquina separada del resto del metabolismo?",
+    "options": [
+      "No",
+      "Sí",
+      "Solo al correr"
+    ],
+    "correct": 0,
+    "feedback": "Es una ruta integrada; no representa un sistema energético exclusivo."
+  },
+  "6:3": {
+    "title": "Compara trabajo externo y respuesta interna",
+    "assets": [],
+    "steps": [
+      [
+        "Trabajo",
+        "Dos personas pueden completar las mismas repeticiones y carga."
+      ],
+      [
+        "Respuesta",
+        "El esfuerzo percibido y la recuperación pueden ser distintos."
+      ]
+    ],
+    "question": "¿Una misma carga externa produce siempre la misma respuesta?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo en máquinas"
+    ],
+    "correct": 1,
+    "feedback": "La respuesta depende de la persona y las condiciones."
+  },
+  "6:5": {
+    "title": "Progresar sin perseguir números",
+    "assets": [],
+    "steps": [
+      [
+        "Más carga",
+        "Es una posibilidad cuando la ejecución y tolerancia son adecuadas."
+      ],
+      [
+        "Misma carga",
+        "Un mejor control o más repeticiones con igual esfuerzo también aportan información."
+      ]
+    ],
+    "question": "¿Es obligatorio aumentar peso en cada sesión?",
+    "options": [
+      "Sí",
+      "Solo semanalmente",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "La progresión no equivale a aumentar carga de manera automática."
+  },
+  "6:11": {
+    "title": "Repeticiones en reserva y técnica",
+    "assets": [],
+    "steps": [
+      [
+        "RIR",
+        "Estima cuántas repeticiones adicionales serían posibles con el criterio de ejecución."
+      ],
+      [
+        "Fallo técnico",
+        "Si solo puedes continuar alterando el criterio, la tarea ya no es equivalente."
+      ]
+    ],
+    "question": "¿Qué significa RIR 2?",
+    "options": [
+      "Se estiman dos repeticiones adicionales posibles",
+      "Quedan dos minutos",
+      "Dos series falladas"
+    ],
+    "correct": 0,
+    "feedback": "RIR es una estimación de repeticiones en reserva, no una medición exacta."
+  },
+  "6:12": {
+    "title": "Autorregulación: decide según la respuesta",
+    "assets": [],
+    "steps": [
+      [
+        "Plan",
+        "Conserva el propósito de la sesión."
+      ],
+      [
+        "Ajuste",
+        "Si la capacidad del día cambia, modifica dosis o variante y registra el motivo."
+      ]
+    ],
+    "question": "¿Qué harías si una carga habitual resulta inesperadamente exigente?",
+    "options": [
+      "Subirla",
+      "Reevaluar y ajustar",
+      "Ignorarlo"
+    ],
+    "correct": 1,
+    "feedback": "La planificación orienta; la respuesta real informa el ajuste."
+  },
+  "7:12": {
+    "title": "Alimentos reales y contexto",
+    "assets": [
+      "food"
+    ],
+    "steps": [
+      [
+        "Variedad",
+        "Observa fuentes alimentarias con distintas combinaciones de nutrientes."
+      ],
+      [
+        "Decisión",
+        "El valor de una comida depende de la dieta global, el contexto y las necesidades."
+      ]
+    ],
+    "question": "¿Una fotografía de comida permite prescribir una dieta individual?",
+    "options": [
+      "Sí",
+      "Solo si es comida real",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "Una fotografía no sustituye evaluación nutricional ni permite cuantificar necesidades."
+  },
+  "7:13": {
+    "title": "Hidratación: observa el contexto",
+    "assets": [],
+    "steps": [
+      [
+        "Ambiente",
+        "Calor, duración y sudoración cambian la necesidad."
+      ],
+      [
+        "Seguimiento",
+        "Evita aplicar una cantidad universal de líquidos; consulta cuando existan condiciones clínicas."
+      ]
+    ],
+    "question": "¿Todas las personas necesitan exactamente la misma cantidad de agua?",
+    "options": [
+      "No",
+      "Sí",
+      "Solo quienes entrenan"
+    ],
+    "correct": 0,
+    "feedback": "La necesidad depende de múltiples variables."
+  },
+  "8:5": {
+    "title": "Cribado antes de aumentar intensidad",
+    "assets": [],
+    "steps": [
+      [
+        "Información",
+        "Considera actividad habitual, enfermedad conocida, síntomas e intensidad prevista."
+      ],
+      [
+        "Decisión",
+        "Ante síntomas relevantes no atribuyas un diagnóstico: sigue el protocolo de seguridad."
+      ]
+    ],
+    "question": "¿La edad aislada determina automáticamente una derivación?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo por encima de 40"
+    ],
+    "correct": 1,
+    "feedback": "El contexto y los síntomas son esenciales para decidir."
+  },
+  "8:6": {
+    "title": "Estandariza la medición de reposo",
+    "assets": [
+      "pressure"
+    ],
+    "steps": [
+      [
+        "Preparación",
+        "Usa un manguito adecuado, reposo y postura comparable."
+      ],
+      [
+        "Registro",
+        "Anota condiciones y repite cuando el resultado sea inesperado."
+      ]
+    ],
+    "question": "¿Una única medida inesperada establece un diagnóstico?",
+    "options": [
+      "Sí",
+      "Siempre con aparato electrónico",
+      "No"
+    ],
+    "correct": 2,
+    "feedback": "Las mediciones aisladas no sustituyen confirmación clínica."
+  },
+  "9:3": {
+    "title": "Reconoce una familia de movimiento",
+    "assets": [
+      "squat"
+    ],
+    "steps": [
+      [
+        "Observación",
+        "Identifica la tarea de descender y volver a elevar el cuerpo."
+      ],
+      [
+        "Variación",
+        "La altura, el apoyo y la carga se ajustan según objetivo y capacidad."
+      ]
+    ],
+    "question": "¿La sentadilla pertenece a una familia de tareas de cambio de nivel?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo con barra"
+    ],
+    "correct": 0,
+    "feedback": "Los patrones son categorías útiles, no reglas anatómicas universales."
+  },
+  "9:8.1": {
+    "title": "Analiza una sentadilla real",
+    "assets": [
+      "squat"
+    ],
+    "steps": [
+      [
+        "Descenso",
+        "Observa cómo se coordinan las articulaciones y el equilibrio."
+      ],
+      [
+        "Ascenso",
+        "Valora control, tolerancia y objetivo, no una forma idéntica para todos."
+      ]
+    ],
+    "question": "¿Debemos forzar la misma profundidad a todos?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo sin peso"
+    ],
+    "correct": 1,
+    "feedback": "El rango se selecciona y progresa según la persona."
+  },
+  "9:14": {
+    "title": "Enséñale a aprender, no a imitar",
+    "assets": [],
+    "steps": [
+      [
+        "Demostración",
+        "Muestra el objetivo de la tarea de manera comprensible."
+      ],
+      [
+        "Retroalimentación",
+        "Permite practicar y aporta una consigna útil sin saturar de correcciones."
+      ]
+    ],
+    "question": "¿Qué ayuda a desarrollar autonomía?",
+    "options": [
+      "Corregir cada detalle a la vez",
+      "Evitar toda práctica",
+      "Practicar con feedback adecuado"
+    ],
+    "correct": 2,
+    "feedback": "La práctica y el feedback se adaptan al aprendizaje de la persona."
+  },
+  "9:17": {
+    "title": "Selecciona por resultado",
+    "assets": [],
+    "steps": [
+      [
+        "Objetivo",
+        "Define primero qué capacidad se quiere desarrollar."
+      ],
+      [
+        "Viabilidad",
+        "Compara variantes según tolerancia, dosis, equipo y aprendizaje."
+      ]
+    ],
+    "question": "¿Qué hace que una variante sea adecuada?",
+    "options": [
+      "Que se ajuste al objetivo y a la persona",
+      "Que sea la más difícil",
+      "Que esté de moda"
+    ],
+    "correct": 0,
+    "feedback": "El nombre o espectacularidad del ejercicio no garantizan su pertinencia."
+  },
+  "10:2": {
+    "title": "Identifica peligro y control",
+    "assets": [],
+    "steps": [
+      [
+        "Peligro",
+        "Un suelo mojado es una fuente potencial de daño."
+      ],
+      [
+        "Control",
+        "Retira o señaliza el peligro antes de iniciar la actividad."
+      ]
+    ],
+    "question": "¿Cuál es un control preventivo?",
+    "options": [
+      "Ignorar el suelo",
+      "Eliminar o aislar el peligro",
+      "Aumentar la carga"
+    ],
+    "correct": 1,
+    "feedback": "La prevención actúa antes de que ocurra el daño."
+  },
+  "10:4": {
+    "title": "Ensaya un plan de emergencias",
+    "assets": [
+      "aed"
+    ],
+    "steps": [
+      [
+        "Localización",
+        "Identifica la dirección, accesos, teléfono de emergencia y ubicación del DEA."
+      ],
+      [
+        "Responsabilidades",
+        "Acuerda quién alerta y quién facilita el acceso. La práctica acreditada es indispensable."
+      ]
+    ],
+    "question": "¿Cuándo deben asignarse las responsabilidades?",
+    "options": [
+      "Durante la emergencia",
+      "Tras finalizar la sesión",
+      "Antes de que ocurra"
+    ],
+    "correct": 2,
+    "feedback": "Un plan preparado reduce improvisación."
+  },
+  "10:7": {
+    "title": "Reconoce el DEA",
+    "assets": [
+      "aed"
+    ],
+    "steps": [
+      [
+        "Identificación",
+        "El desfibrilador debe localizarse antes de una emergencia."
+      ],
+      [
+        "Formación",
+        "Sigue protocolos vigentes y la voz del dispositivo; este recurso no sustituye formación acreditada."
+      ]
+    ],
+    "question": "¿Debe practicarse soporte vital básico antes de una emergencia?",
+    "options": [
+      "Sí, mediante formación acreditada",
+      "No",
+      "Solo después de usar un DEA"
+    ],
+    "correct": 0,
+    "feedback": "La competencia práctica requiere formación y actualización."
+  },
+  "10:14": {
+    "title": "Protege la información del cliente",
+    "assets": [],
+    "steps": [
+      [
+        "Minimización",
+        "Recoge solo los datos necesarios para la finalidad definida."
+      ],
+      [
+        "Acceso",
+        "Limita quién puede consultar registros e información sensible."
+      ]
+    ],
+    "question": "¿Conviene almacenar datos de salud por si acaso?",
+    "options": [
+      "Sí",
+      "No",
+      "Solo si son fotografías"
+    ],
+    "correct": 1,
+    "feedback": "Minimizar y proteger datos reduce exposición y respeta privacidad."
+  }
+}
+
+function resolveLevelOneExploration(module: unknown, title:string, parent:string, first:boolean) {
+  const sub = /^(\d+\.\d+)\./.exec(title)?.[1]
+  const chapter = /^(\d+)\.\s/.exec(parent)?.[1]
+  const exact = sub ? levelOneLabs[String(module)+':'+sub] : undefined
+  return exact ?? (first && chapter ? levelOneLabs[String(module)+':'+chapter] : undefined)
+}
+
 function resolveExploration(module: unknown,title:string,parent:string,unit:number) {
   if (Number(module)!==4) return null
   if (title.startsWith('2.1.') || (parent.startsWith('2. ') && unit===0)) return scienceLabs.heart
@@ -336,7 +1448,7 @@ function ScientificExploration({data}:{data:Exploration}) {
   const [answer,setAnswer]=useState<number|null>(null)
   const [checked,setChecked]=useState(false)
   return <section className={styles.scienceLab} aria-label={data.title}>
-    <div className={styles.scienceLabHeader}><small>LABORATORIO VISUAL · EXPLORACIÓN GUIADA</small><h3>{data.title}</h3><p>Observa la anatomía, selecciona cada fase y comprueba tu comprensión.</p></div>
+    <div className={styles.scienceLabHeader}><small>{data.assets.length ? "LABORATORIO VISUAL · EXPLORACIÓN GUIADA" : "LABORATORIO PRÁCTICO · DECISIÓN GUIADA"}</small><h3>{data.title}</h3><p>{data.assets.length ? 'Examina la ilustración o fotografía, explora los conceptos y comprueba tu comprensión.' : 'Explora el caso, compara las decisiones y comprueba tu comprensión.'}</p></div>
     {data.assets.map(id=><ScientificFigure key={id} asset={scienceMedia[id]}/>)}
     <div className={styles.scienceSteps} role="group" aria-label="Explorar estructuras y fases">{data.steps.map((item,i)=><button type="button" key={item[0]} aria-pressed={i===step} onClick={()=>setStep(i)}>{item[0]}</button>)}</div>
     <div className={styles.scienceDetail} aria-live="polite"><strong>{data.steps[step][0]}</strong><p>{data.steps[step][1]}</p></div>
@@ -461,6 +1573,11 @@ export default function AcademicAulaModel() {
   const section = sections[selected]
   const activeChapter = section ? chapters.find(chapter => chapter.id === section.parentId) : null
   const activeChapterLabel = activeChapter ? chapterNavigationLabel(activeChapter) : 'Introducción'
+  const firstChapterUnit = activeChapter?.units[0]?.index === selected
+  const supplementaryLab = model && section && levelOneBatches.has(model.id) && Number(model.level)===1
+    ? resolveExploration(model.module,section.title,section.parentTitle,section.unitIndex)
+      ?? resolveLevelOneExploration(model.module,section.title,section.parentTitle,firstChapterUnit)
+    : null
   const activeUnitNumber = section?.unitIndex && section.unitIndex > 0
     ? ' · Apartado ' + section.unitIndex : ''
 
@@ -661,7 +1778,7 @@ export default function AcademicAulaModel() {
                 <p>Contenido procedente del Word original. Cada lección agrupa sus apartados; la división definitiva está pendiente de aprobación académica.</p>
               </div>
               <div className={styles.reading}>
-                {resolveExploration(model.module,section.title,section.parentTitle,section.unitIndex) && <ScientificExploration key={section.id} data={resolveExploration(model.module,section.title,section.parentTitle,section.unitIndex)!}/>}
+                {supplementaryLab && <ScientificExploration key={section.id} data={supplementaryLab}/>}
                 {Number(model.module)===4 && section.title.startsWith('8.3.') && <VentilationLab key={section.id}/>}
                 {section.blocks.map((block, index) => Number(model.module)===4 && section.title.startsWith('2.1.') && block.kind==='image' ? <details key={index} className={styles.sourceFigure}><summary>Ver esquema original del Word</summary><StudyBlock block={block} index={index} batchId={model.id}/></details> : <StudyBlock key={index} block={block} index={index} batchId={model.id} />)}
               </div>
