@@ -107,7 +107,7 @@ function StudyBlock({ block, index, batchId }: { block: AulaBlock, index: number
 }
 
 
-type VisualAsset = {file:string;src:string;alt:string;credit:string;licence:string;licenceUrl:string}
+type VisualAsset = {file:string;src:string;alt:string;credit:string;licence:string;licenceUrl:string;labels?:string[]}
 type Exploration = {title:string;assets:string[];steps:string[][];question:string;options:string[];correct:number;feedback:string}
 const scienceMedia: Record<string,VisualAsset> = {
   "heart": {
@@ -2574,6 +2574,145 @@ Object.assign(levelOneLabs, {
   }
 })
 
+
+// Spanish editorial register. Keep previous references in source history, but
+// render only Spanish-labelled figures, numbered plates and unlabelled photographs.
+Object.assign(scienceMedia, {
+  "bones": {
+    "file": "Sistema_esquelético.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Sistema_esquel%C3%A9tico.png",
+    "alt": "Esqueleto humano: nombres de los huesos en español",
+    "credit": "Kazukiokumura; versión AAbelardoo",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "longBone": {
+    "file": "Structure_of_a_Long_Bone-es.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/97/Structure_of_a_Long_Bone-es.png",
+    "alt": "Estructura de un hueso largo: epífisis, metáfisis, diáfisis, hueso compacto y esponjoso",
+    "credit": "BruceBlaus / Blausen Medical; versión AAbelardoo",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "joint": {
+    "file": "907_Synovial_Joints_esp.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/18/907_Synovial_Joints_esp.jpg",
+    "alt": "Corte de una articulación sinovial con sus estructuras rotuladas en español",
+    "credit": "OpenStax College; versión española Posible2006 (2018)",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "spine": {
+    "file": "Spinal_column_curvature_es.svg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Spinal_column_curvature_es.svg",
+    "alt": "Columna vertebral humana: vista lateral y regiones",
+    "credit": "Jmarchn",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "endocrine": {
+    "file": "1801_The_Endocrine_System_esp.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/c/ca/1801_The_Endocrine_System_esp.jpg",
+    "alt": "Principales glándulas endocrinas en español",
+    "credit": "OpenStax College; versión española de 2019",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "krebs": {
+    "file": "Citric_acid_cycle_with_aconitate_2-esp.svg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/58/Citric_acid_cycle_with_aconitate_2-esp.svg",
+    "alt": "Ruta del ciclo de Krebs con metabolitos, enzimas y coenzimas",
+    "credit": "Narayanese, WikiUserPedia, YassineMrabet, TotoBaggins y BQUB1819-LopezRuiz",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "myocardium": {
+    "file": "Blausen_0470_HeartWall_es.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Blausen_0470_HeartWall_es.png",
+    "alt": "Pared cardíaca: endocardio, miocardio y pericardio",
+    "credit": "Blausen.com staff, 2014; traducción Posible2006",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "lungs": {
+    "file": "Illu_bronchi_lungs-es.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Illu_bronchi_lungs-es.png",
+    "alt": "Pulmones, tráquea y árbol bronquial con rotulación en español",
+    "credit": "Arcadian; traducción Ortisa",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "lungsFull": {
+    "file": "Respiratory_system-es.svg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Respiratory_system-es.svg",
+    "alt": "Aparato respiratorio humano en español",
+    "credit": "Theresa Knott; versión Busca tu equilibrio / LuisCG11",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "pleura": {
+    "file": "Poumons3.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Poumons3.jpg",
+    "alt": "Lámina numerada: pulmones, pleuras, vías aéreas y alvéolos",
+    "credit": "Gobierno de EE. UU.; versión numerada de 2012",
+    "licence": "Dominio público en EE. UU.",
+    "licenceUrl": "https://commons.wikimedia.org/wiki/File:Poumons3.jpg",
+    "labels": [
+      "Pleura parietal",
+      "Pleura visceral",
+      "Bronquio principal",
+      "Bronquio secundario",
+      "Bronquio terciario",
+      "Bronquiolo",
+      "Espacio pleural",
+      "Bronquiolo terminal",
+      "Vena pulmonar",
+      "Saco alveolar",
+      "Cavidad nasal",
+      "Faringe",
+      "Laringe",
+      "Tráquea",
+      "Hilio pulmonar",
+      "Superficie mediastínica",
+      "Capilar",
+      "Eritrocito",
+      "Arteria pulmonar",
+      "Conducto alveolar",
+      "Alvéolo"
+    ]
+  },
+  "alveoli": {
+    "file": "Celulasalveolo.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Celulasalveolo.jpg",
+    "alt": "Estructura de los alvéolos y capilares con rotulación española",
+    "credit": "Posible2006",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "lungsModel": {
+    "file": "The_Human_Lungs.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Human_Lungs.jpg",
+    "alt": "Fotografía de un modelo anatómico de pulmones humanos",
+    "credit": "Edeh Sophia",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+})
+const spanishMedia = new Set(['heart','circulation','lungs','lungsFull','lungsModel','pleura','alveoli','bones','longBone','joint','spine','knee','planes','muscle','sarcomere','myocardium','coronaries','endocrine','krebs','mito','squat','food','lunge','row','deadlift','pushup'])
+scienceLabs.airways.assets=['lungsFull','lungs','lungsModel']
+scienceLabs.pleura.assets=['lungs','pleura','lungsModel']
+scienceLabs.pleura.steps=[
+  ['1 · Pleura parietal','En la lámina numerada, localiza el 1: reviste la pared torácica.'],
+  ['2 · Pleura visceral','Localiza el 2: recubre directamente el pulmón.'],
+  ['7 · Espacio pleural','Entre ambas hojas existe un espacio potencial con una fina película de líquido.'],
+  ['Pulmones','Observa la posición de ambos pulmones y sus relaciones con el tórax.']
+]
+scienceLabs.exchange.assets=['alveoli','pleura']
+scienceLabs.breathing.assets=['lungsFull']
+levelOneLabs['2:3'].assets=['bones','longBone']
+levelOneLabs['2:3'].steps=[['Esqueleto','Localiza cráneo, columna, costillas, pelvis y huesos de los miembros.'],['Hueso largo','Observa las epífisis, metáfisis y diáfisis, además del tejido compacto y esponjoso.'],['Función','Relaciona arquitectura, soporte y transmisión de fuerza.']]
+levelOneLabs['4:2.2'].assets=['myocardium','coronaries']
+
 function resolveLevelOneExploration(module: unknown, title:string, parent:string, first:boolean) {
   const sub = /^(\d+\.\d+)\./.exec(title)?.[1]
   const chapter = /^(\d+)\.\s/.exec(parent)?.[1]
@@ -2593,10 +2732,19 @@ function resolveExploration(module: unknown,title:string,parent:string,unit:numb
 
 function ScientificFigure({asset}:{asset:VisualAsset}) {
   const [failed,setFailed]=useState(false)
+  const [alternate,setAlternate]=useState(false)
+  const [selectedLabel,setSelectedLabel]=useState<number|null>(null)
   const source='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(asset.file)
+  const fallback='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(asset.file)
+  const imageSource=alternate?fallback:asset.src
   return <figure className={styles.scientificFigure}>
     {failed ? <p role="status">No se pudo cargar el recurso externo. <a href={source} target="_blank" rel="noreferrer">Consultar figura original</a>.</p> :
-      <a href={asset.src} target="_blank" rel="noreferrer" aria-label="Ampliar ilustración"><img src={asset.src} alt={asset.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/></a>}
+      <a href={asset.src} target="_blank" rel="noreferrer" aria-label="Ampliar ilustración"><img src={imageSource} alt={asset.alt} loading="eager" decoding="async" referrerPolicy="no-referrer" onError={()=>{if(!alternate&&asset.src!==fallback)setAlternate(true);else setFailed(true)}}/></a>}
+    {asset.labels && <div className={styles.numberedLegend} aria-label="Leyenda anatómica en español">
+      <strong>Localiza los números en la lámina</strong>
+      <div>{asset.labels.map((label,i)=><button key={i} type="button" aria-pressed={selectedLabel===i} onClick={()=>setSelectedLabel(i)}><b>{i+1}</b>{label}</button>)}</div>
+      {selectedLabel!==null&&<p role="status">Identifica el número {selectedLabel+1} en la imagen: {asset.labels[selectedLabel]}.</p>}
+    </div>}
     <figcaption>{asset.alt}. <a href={source} target="_blank" rel="noreferrer">{asset.credit}</a> · <a href={asset.licenceUrl} target="_blank" rel="noreferrer">{asset.licence}</a> · Sin modificaciones. <a href={asset.src} target="_blank" rel="noreferrer">Ampliar</a>.</figcaption>
   </figure>
 }
@@ -2606,8 +2754,8 @@ function ScientificExploration({data}:{data:Exploration}) {
   const [answer,setAnswer]=useState<number|null>(null)
   const [checked,setChecked]=useState(false)
   return <section className={styles.scienceLab} aria-label={data.title}>
-    <div className={styles.scienceLabHeader}><small>{data.assets.length ? "LABORATORIO VISUAL · EXPLORACIÓN GUIADA" : "LABORATORIO PRÁCTICO · DECISIÓN GUIADA"}</small><h3>{data.title}</h3><p>{data.assets.length ? 'Examina la ilustración o fotografía, explora los conceptos y comprueba tu comprensión.' : 'Explora el caso, compara las decisiones y comprueba tu comprensión.'}</p></div>
-    {data.assets.map(id=><ScientificFigure key={id} asset={scienceMedia[id]}/>)}
+    <div className={styles.scienceLabHeader}><small>{data.assets.some(id=>spanishMedia.has(id)) ? "LABORATORIO VISUAL · EXPLORACIÓN GUIADA" : "LABORATORIO PRÁCTICO · DECISIÓN GUIADA"}</small><h3>{data.title}</h3><p>{data.assets.some(id=>spanishMedia.has(id)) ? 'Examina la ilustración o fotografía, explora los conceptos y comprueba tu comprensión.' : 'Explora el caso, compara las decisiones y comprueba tu comprensión.'}</p></div>
+    {data.assets.filter(id=>spanishMedia.has(id)).map(id=><ScientificFigure key={id} asset={scienceMedia[id]}/>)}
     <div className={styles.scienceSteps} role="group" aria-label="Explorar estructuras y fases">{data.steps.map((item,i)=><button type="button" key={item[0]} aria-pressed={i===step} onClick={()=>setStep(i)}>{item[0]}</button>)}</div>
     <div className={styles.scienceDetail} aria-live="polite"><strong>{data.steps[step][0]}</strong><p>{data.steps[step][1]}</p></div>
     <div className={styles.scienceQuiz}><small>COMPROBACIÓN FORMATIVA · SIN NOTA OFICIAL</small><h4>{data.question}</h4>
@@ -2894,6 +3042,7 @@ export default function AcademicAulaModel() {
   const [model, setModel] = useState<AulaModel | null>(null)
   const [selected, setSelected] = useState(0)
   const [expandedChapters, setExpandedChapters] = useState<string[]>([])
+  const [navFilter,setNavFilter]=useState("")
   const lessonStartRef = useRef<HTMLElement | null>(null)
   const navigationRef = useRef<HTMLElement | null>(null)
   const [tab, setTab] = useState<Tab>('learn')
@@ -3111,13 +3260,18 @@ export default function AcademicAulaModel() {
       <div className={[styles.layout, focus ? styles.focusMode : ''].join(' ')}>
         <aside className={styles.sidebar} aria-label="Capítulos y apartados de lectura">
           <div className={styles.sidebarTitle}>
+            {Number(model.level)===1 && levelOneBatches.has(model.id) && <label className={styles.moduleSelector}>CAMBIAR DE MÓDULO<select value={model.id} onChange={event=>{const url=new URL(window.location.href);url.searchParams.set('id',event.target.value);window.location.assign(url.toString())}}>{Array.from(levelOneBatches).map((id,i)=><option key={id} value={id}>Módulo {i+1} · {['Profesión','Anatomía','Sistema muscular','Fisiología I','Fisiología II','Entrenamiento','Nutrición','Evaluación','Movimiento','Seguridad'][i]}</option>)}</select></label>}
             <strong>Nivel {model.level ?? '—'} · Módulo {model.module ?? '—'}</strong>
             <small>{totalLessons} lecciones del Word · {sections.length} apartados de lectura</small>
             <small>{completedCount} apartados marcados como leídos</small>
           </div>
+          <label className={styles.navSearch}>Buscar lección o apartado<input type="search" value={navFilter} onChange={e=>setNavFilter(e.target.value)} placeholder="Buscar: rodilla, 8.1…" /></label>
           <nav ref={navigationRef} className={styles.navigation} aria-label="Capítulos y apartados">
             {chapters.map((chapter, chapterIndex) => {
-              const expanded = expandedChapters.includes(chapter.id)
+              const query = navFilter.trim().toLocaleLowerCase("es")
+              const matches = !query || (chapter.displayTitle+" "+chapterNavigationLabel(chapter)).toLocaleLowerCase("es").includes(query) || chapter.units.some(({unit})=>unit.title.toLocaleLowerCase("es").includes(query))
+              if(!matches) return null
+              const expanded = !!query || expandedChapters.includes(chapter.id)
               const previousType = chapters[chapterIndex - 1]?.type
               const categoryLabel = chapter.type === 'introduction' ? 'Antes de comenzar'
                 : chapter.type === 'lesson' ? 'Lecciones'
@@ -3125,7 +3279,7 @@ export default function AcademicAulaModel() {
                 : 'Otros apartados'
               const chapterCompleted = chapter.units.filter(item => completed.includes(item.unit.id)).length
               return (
-                <div className={styles.chapterGroup} key={chapter.id}>
+                <div className={[styles.chapterGroup,expanded?styles.expandedGroup:"",activeChapter?.id===chapter.id?styles.currentGroup:""].filter(Boolean).join(" ")} key={chapter.id}>
                   {chapter.type !== previousType && <div className={styles.navCategory}>{categoryLabel}</div>}
                   <button type="button"
                     className={[styles.chapterToggle, activeChapter?.id === chapter.id ? styles.activeChapter : ''].filter(Boolean).join(' ')}
@@ -3144,7 +3298,7 @@ export default function AcademicAulaModel() {
                         className={[styles.navButton, selected === index && tab === 'learn' ? styles.activeNav : ''].filter(Boolean).join(' ')}
                         onClick={() => chooseSection(index)}
                         aria-current={selected === index && tab === 'learn' ? 'step' : undefined}>
-                        <span className={styles.navNumber}>{completed.includes(unit.id) ? '✓' : String(index + 1).padStart(2,'0')}</span>
+                        <span className={styles.navNumber}>{completed.includes(unit.id) ? '✓' : unit.unitIndex===0?'I':String(unit.unitIndex).padStart(2,'0')}</span>
                         <span className={styles.navLabel}>
                           <small>{chapterNavigationLabel(chapter)} · {unit.unitIndex === 0 ? 'introducción' : 'apartado ' + unit.unitIndex}</small>
                           <strong>{unit.title}</strong>
