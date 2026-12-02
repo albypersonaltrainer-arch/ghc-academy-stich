@@ -2730,6 +2730,46 @@ const chapterVisualAssets: Record<string,string[]> = {
  '5:2':['endocrine'],'5:4':['endocrine'],'5:5':['endocrine'],'5:6':['endocrine'],'5:7':['endocrine'],'5:8':['endocrine'],'5:8.2':['endocrine'],'5:8.3':['endocrine'],'5:11':['mito'],
  '7:1':['food'],'7:12':['food'],'9:3':['squat'],'9:5':['spine'],'9:6':['knee'],'9:8':['squat','deadlift','lunge']
 }
+Object.assign(scienceMedia, {
+  "hip": {
+    "file": "903_Multiaxial_Joint_esp.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/21/903_Multiaxial_Joint_esp.jpg",
+    "alt": "Cadera: acetábulo, cabeza femoral y ejes de movimiento",
+    "credit": "OpenStax College; versión española Posible2006",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "neuron": {
+    "file": "Structure_of_Neuron_esp.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Structure_of_Neuron_esp.jpg",
+    "alt": "Neurona: dendritas, cuerpo celular, axón y mielina",
+    "credit": "Sanu N; versión española Posible2006",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "upperLimb": {
+    "file": "Huesos_del_miembro_superior.svg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Huesos_del_miembro_superior.svg",
+    "alt": "Huesos del miembro superior: hombro, brazo, antebrazo y mano",
+    "credit": "Torax",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "lowerLeg": {
+    "file": "1123_Muscles_of_the_Leg_that_Move_the_Foot_and_Toes_b_esp.png",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/5c/1123_Muscles_of_the_Leg_that_Move_the_Foot_and_Toes_b_esp.png",
+    "alt": "Musculatura posterior de la pierna y tendones",
+    "credit": "OpenStax College; versión española Posible2006",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+})
+for(const id of ['hip','neuron','upperLimb','lowerLeg']) spanishMedia.add(id)
+Object.assign(chapterVisualAssets, {'2:10':['upperLimb'],'2:11':['upperLimb'],'2:12':['hip'],'3:4':['neuron'],'3:11':['upperLimb'],'3:12':['hip','knee','lowerLeg']})
+levelOneLabs['2:10'].assets=['upperLimb']
+levelOneLabs['2:10'].steps[0]=['Hombro','Identifica húmero, clavícula y escápula.']
+levelOneLabs['3:11'].assets=['upperLimb']
+levelOneLabs['3:12'].assets=['hip','knee','lowerLeg']
 function lessonVisualKey(module:unknown,parent:string) {
  const number=/^(\d+(?:\.\d+)?)\.\s/.exec(parent.trim())?.[1]
  return number?String(module)+':'+number:''
