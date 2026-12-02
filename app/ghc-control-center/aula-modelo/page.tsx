@@ -8,6 +8,7 @@ import { DEMO_QUIZ } from '../../../lib/academy/aula-model-types'
 import type { AulaBlock, AulaModel, AulaSection } from '../../../lib/academy/aula-model-types'
 import { buildAulaUnits, groupAulaChapters, chapterNavigationLabel } from '../../../lib/academy/aula-units'
 import { GHC_PASS_PERCENT, scoreSingleChoice } from '../../../lib/academy/assessment-policy'
+import { levelOneVisualMaps, type VisualLessonMap } from '../../../lib/academy/level-one-visual-maps'
 import styles from './aula.module.css'
 
 const DEMO_BATCH = '7de72c9d-27f1-46a0-b739-1a51950c9c28'
@@ -2713,6 +2714,61 @@ levelOneLabs['2:3'].assets=['bones','longBone']
 levelOneLabs['2:3'].steps=[['Esqueleto','Localiza cráneo, columna, costillas, pelvis y huesos de los miembros.'],['Hueso largo','Observa las epífisis, metáfisis y diáfisis, además del tejido compacto y esponjoso.'],['Función','Relaciona arquitectura, soporte y transmisión de fuerza.']]
 levelOneLabs['4:2.2'].assets=['myocardium','coronaries']
 
+
+scienceMedia.mechanic = {
+ file:'Mecánica_respiratoria.png',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Mec%C3%A1nica_respiratoria.png',
+ alt:'Mecánica respiratoria: diafragma, intercostales e inspiración y espiración',
+ credit:'Ivaabca (2012)',licence:'CC BY-SA 3.0',licenceUrl:'https://creativecommons.org/licenses/by-sa/3.0/'
+}
+spanishMedia.add('mechanic')
+scienceLabs.breathing.assets=['mechanic','lungsFull']
+levelOneLabs['3:10.4'].assets=['mechanic']
+const chapterVisualAssets: Record<string,string[]> = {
+ '2:1':['bones'],'2:2':['planes'],'2:3':['bones','longBone'],'2:4':['longBone'],'2:5':['joint'],'2:6':['joint'],'2:9':['spine'],'2:13':['knee'],
+ '3:1':['muscle'],'3:2':['muscle','sarcomere'],'3:3':['muscle'],'3:7':['muscle'],'3:10':['mechanic'],
+ '4:1':['circulation','lungsFull'],'4:2':['heart'],'4:3':['circulation'],'4:8':['lungs','lungsFull','lungsModel'],'4:9':['alveoli'],'4:11':['mechanic'],
+ '5:2':['endocrine'],'5:4':['endocrine'],'5:5':['endocrine'],'5:6':['endocrine'],'5:7':['endocrine'],'5:8':['endocrine'],'5:8.2':['endocrine'],'5:8.3':['endocrine'],'5:11':['mito'],
+ '7:1':['food'],'7:12':['food'],'9:3':['squat'],'9:5':['spine'],'9:6':['knee'],'9:8':['squat','deadlift','lunge']
+}
+function lessonVisualKey(module:unknown,parent:string) {
+ const number=/^(\d+(?:\.\d+)?)\.\s/.exec(parent.trim())?.[1]
+ return number?String(module)+':'+number:''
+}
+function LessonVisualMap({data,title}:{data:VisualLessonMap;title:string}) {
+ const [selected,setSelected]=useState(0)
+ const label=data.mode==='flow'?'PROCESO Y SECUENCIA':data.mode==='compare'?'COMPARACIÓN DE CONCEPTOS':'RELACIÓN ENTRE CONCEPTOS'
+ return <section className={styles.lessonVisualMap} aria-label={'Mapa visual de '+title}>
+   <div className={styles.visualMapHeader}><small>{label}</small><h3>Comprende la lección de un vistazo</h3><p>Selecciona un concepto para explorar cómo se relaciona con el tema.</p></div>
+   <div className={[styles.visualMapNodes,data.mode==='flow'?styles.visualMapFlow:data.mode==='compare'?styles.visualMapCompare:styles.visualMapNetwork].join(' ')} role="group" aria-label="Conceptos de la lección">
+    {data.nodes.map((node,i)=><button type="button" key={i} aria-pressed={i===selected} onClick={()=>setSelected(i)}><span className={styles.visualMapIndex}>{String(i+1).padStart(2,'0')}</span><strong>{node[0]}</strong><span className={styles.visualMapPreview}>{node[1]}</span></button>)}
+   </div>
+   <div className={styles.visualMapDetail} aria-live="polite"><small>CONCEPTO {selected+1} DE {data.nodes.length}</small><strong>{data.nodes[selected][0]}</strong><p>{data.nodes[selected][1]}</p></div>
+ </section>
+}
+
+function Vo2Curve() {
+ const [plateau,setPlateau]=useState(true)
+ const [stage,setStage]=useState(4)
+ const values=plateau?[1.0,1.55,2.1,2.65,3.0,3.02,3.02]:[1.0,1.45,1.9,2.35,2.75,3.1,3.35]
+ const x=(i:number)=>70+i*73
+ const y=(v:number)=>250-v*62
+ return <section className={styles.scienceLab} aria-label="Gráfico didáctico de VO2 máximo y pico">
+ <div className={styles.scienceLabHeader}><small>LABORATORIO · CURVA DE CONSUMO DE OXÍGENO</small><h3>VO₂ máximo y VO₂ pico</h3><p>Ejemplo hipotético para comparar la forma de una curva de prueba incremental. No son datos de una persona ni criterios diagnósticos.</p></div>
+ <div className={styles.scienceSteps} role="group" aria-label="Tipo de curva"><button aria-pressed={plateau} onClick={()=>setPlateau(true)} type="button">Con meseta ilustrativa</button><button aria-pressed={!plateau} onClick={()=>setPlateau(false)} type="button">Sin meseta evidente</button></div>
+ <div className={styles.vo2Chart}><svg viewBox="0 0 560 300" role="img" aria-label="Curva hipotética de consumo de oxígeno durante una prueba incremental">
+ {Array.from({length:5},(_,i)=><g key={i}><line x1="70" x2="510" y1={y(i)} y2={y(i)} stroke="#dbe4f0"/><text x="54" y={y(i)+4} fontSize="12" textAnchor="end" fill="#334155">{i}</text></g>)}
+ <line x1="70" x2="70" y1="2" y2="250" stroke="#334155" strokeWidth="2"/><line x1="70" x2="510" y1="250" y2="250" stroke="#334155" strokeWidth="2"/>
+ <text x="12" y="12" fontSize="12" fill="#334155">L/min</text><text x="290" y="292" textAnchor="middle" fontSize="13" fill="#334155">Etapas de carga creciente (ejemplo)</text>
+ <polyline points={values.map((v,i)=>x(i)+','+y(v)).join(' ')} fill="none" stroke="#2563eb" strokeWidth="4" strokeLinejoin="round"/>
+ {values.map((v,i)=><g key={i}><circle cx={x(i)} cy={y(v)} r={i===stage?7:4} fill={i===stage?'#0891b2':'#2563eb'}/><text x={x(i)} y="269" fontSize="12" textAnchor="middle" fill="#334155">{i+1}</text></g>)}
+ <line x1={x(stage)} x2={x(stage)} y1={y(values[stage])} y2="250" stroke="#0891b2" strokeDasharray="5 4"/>
+ </svg></div>
+ <div className={styles.scienceDetail}><label>Etapa seleccionada: <strong>{stage+1} de 7</strong><input type="range" min="0" max="6" step="1" value={stage} onChange={e=>setStage(Number(e.target.value))}/></label>
+ <div className={styles.scienceMetrics}><div>VO₂ de la etapa<strong>{values[stage].toFixed(2)} L/min</strong></div><div>Mayor valor del ejemplo<strong>{Math.max(...values).toFixed(2)} L/min</strong></div></div>
+ <p>{plateau?'El ejemplo muestra una estabilización del consumo pese a aumentar la carga. Una prueba real requiere análisis de gases y criterios de validez.':'Sin una meseta evidente puede informarse el mayor consumo medido, VO₂ pico, según protocolo y contexto.'}</p></div>
+ </section>
+}
+
 function resolveLevelOneExploration(module: unknown, title:string, parent:string, first:boolean) {
   const sub = /^(\d+\.\d+)\./.exec(title)?.[1]
   const chapter = /^(\d+)\.\s/.exec(parent)?.[1]
@@ -3142,6 +3198,11 @@ export default function AcademicAulaModel() {
     : null
   const numericLab = model && section && levelOneBatches.has(model.id) && Number(model.level)===1
     ? resolveNumericLab(model.module,section.title,section.parentTitle,firstChapterUnit) : undefined
+  const levelOneVisualKey = model && section && levelOneBatches.has(model.id) && Number(model.level)===1 ? lessonVisualKey(model.module,section.parentTitle) : ''
+  const chapterMap = levelOneVisualMaps[levelOneVisualKey]
+  const hasSpecificFigure = supplementaryLab?.assets.some(id=>spanishMedia.has(id)) ?? false
+  const fallbackFigures = hasSpecificFigure || numericLab ? [] : (chapterVisualAssets[levelOneVisualKey] ?? []).filter(id=>spanishMedia.has(id))
+  const vo2Curve = levelOneVisualKey==='4:12' && !!section?.title.startsWith('12.2.')
   const activeUnitNumber = section?.unitIndex && section.unitIndex > 0
     ? ' · Apartado ' + section.unitIndex : ''
 
@@ -3347,7 +3408,10 @@ export default function AcademicAulaModel() {
                 <p>Contenido procedente del Word original. Cada lección agrupa sus apartados; la división definitiva está pendiente de aprobación académica.</p>
               </div>
               <div className={styles.reading}>
+                {fallbackFigures.length>0 && <section className={styles.scienceLab} aria-label="Referencia visual de la lección"><div className={styles.scienceLabHeader}><small>REFERENCIA ANATÓMICA O APLICADA</small><h3>Visualiza las estructuras y la tarea</h3></div>{fallbackFigures.map(id=><ScientificFigure key={id} asset={scienceMedia[id]}/>)}</section>}
                 {supplementaryLab && <ScientificExploration key={section.id} data={supplementaryLab}/>}
+                {vo2Curve && <Vo2Curve key={section.id+':curve'}/>}
+                {chapterMap && <LessonVisualMap key={section.id+':map'} data={chapterMap} title={section.parentTitle}/>}
                 {numericLab && <NumericLab key={section.id+':numeric'} data={numericLab}/>}
                 {Number(model.module)===4 && section.title.startsWith('8.3.') && <VentilationLab key={section.id}/>}
                 {section.blocks.map((block, index) => Number(model.module)===4 && section.title.startsWith('2.1.') && block.kind==='image' ? <details key={index} className={styles.sourceFigure}><summary>Ver esquema original del Word</summary><StudyBlock block={block} index={index} batchId={model.id}/></details> : <StudyBlock key={index} block={block} index={index} batchId={model.id} />)}
